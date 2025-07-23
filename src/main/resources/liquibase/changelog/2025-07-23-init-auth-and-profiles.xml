@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+
+    <changeSet id="2025-07-23-00-create-pgcrypto" author="thenamaz">
+        <comment>Включаем расширение pgcrypto для gen_random_uuid()</comment>
+        <sql>CREATE EXTENSION IF NOT EXISTS pgcrypto;</sql>
+    </changeSet>
+
+    <!-- 1. Справочник ролей -->
+    <changeSet id="2025-07-23-01-create-role" author="thenamaz">
+        <createTable tableName="role">
+            <column name="id" type="SERIAL">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(50)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="role_name_uq"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- 2. Пользователь -->
+    <changeSet id="2025-07-23-02-create-user" author="thenamaz">
+        <createTable tableName="user">
+            <column name="id" type="UUID" defaultValueComputed="gen_random_uuid()">
+                <constraints primaryKey="true" nullable="false" primaryKeyName="user_pkey"/>
+            </column>
+            <column name="email" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="user_email_uq"/>
+            </column>
+            <column name="password_hash" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="first_name" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_name" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="enabled" type="BOOLEAN" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+            <column name="locked" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="reset_token" type="VARCHAR(255)"/>
+            <column name="reset_expires" type="TIMESTAMP WITHOUT TIME ZONE"/>
+            <column name="created_at" type="TIMESTAMP WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- 3. Связь many-to-many: user_role -->
+    <changeSet id="2025-07-23-03-create-user-role" author="thenamaz">
+        <createTable tableName="user_role">
+            <column name="user_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="role_id" type="INT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addPrimaryKey
+                tableName="user_role"
+                columnNames="user_id, role_id"
+                constraintName="user_role_pkey"/>
+
+        <addForeignKeyConstraint
+                baseTableName="user_role" baseColumnNames="user_id"
+                referencedTableName="user" referencedColumnNames="id"
+                constraintName="fk_user_role_user" onDelete="CASCADE"/>
+
+        <addForeignKeyConstraint
+                baseTableName="user_role" baseColumnNames="role_id"
+                referencedTableName="role" referencedColumnNames="id"
+                constraintName="fk_user_role_role" onDelete="CASCADE"/>
+    </changeSet>
+
+    <!-- 4. Профиль студента -->
+    <changeSet id="2025-07-23-04-create-student-profile" author="thenamaz">
+        <createTable tableName="student_profile">
+            <column name="user_id" type="UUID">
+                <constraints primaryKey="true" nullable="false" primaryKeyName="student_profile_pkey"/>
+            </column>
+            <column name="group_name" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="enrollment_at" type="TIMESTAMP WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="student_number" type="VARCHAR(50)"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="student_profile" baseColumnNames="user_id"
+                referencedTableName="user" referencedColumnNames="id"
+                constraintName="fk_student_profile_user" onDelete="CASCADE"/>
+    </changeSet>
+
+    <!-- 5. Профиль преподавателя -->
+    <changeSet id="2025-07-23-05-create-teacher-profile" author="thenamaz">
+        <createTable tableName="teacher_profile">
+            <column name="user_id" type="UUID">
+                <constraints primaryKey="true" nullable="false" primaryKeyName="teacher_profile_pkey"/>
+            </column>
+            <column name="position" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="organization" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="department" type="VARCHAR(255)"/>
+            <column name="education" type="VARCHAR(255)"/>
+            <column name="hired_at" type="TIMESTAMP WITHOUT TIME ZONE"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="teacher_profile" baseColumnNames="user_id"
+                referencedTableName="user" referencedColumnNames="id"
+                constraintName="fk_teacher_profile_user" onDelete="CASCADE"/>
+    </changeSet>
+</databaseChangeLog>

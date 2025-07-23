@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: StudPeerBackend
+
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/studpeer
+    username: postgres
+    password: postgres
+
+  liquibase:
+    change-log: classpath:liquibase/master.yml
+
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            logger-level: full
+
+logging:
+  level:
+    com.studpeerbackend: DEBUG
