@@ -4,7 +4,6 @@ import com.studpeerbackend.feature.auth.data.RegistrationRequest;
 import com.studpeerbackend.feature.auth.data.RegistrationResultDTO;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -21,11 +20,7 @@ public class AuthController {
 
     private final AuthService authService;
 
-    @PostMapping(
-            path = "/register",
-            consumes = MediaType.APPLICATION_JSON_VALUE,
-            produces = MediaType.APPLICATION_JSON_VALUE
-    )
+    @PostMapping("/register")
     public ResponseEntity<RegistrationResultDTO> register(@Valid @RequestBody RegistrationRequest request) {
 
         var resultDTO = authService.register(request);

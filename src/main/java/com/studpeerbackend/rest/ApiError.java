@@ -9,8 +9,8 @@ import java.time.Instant;
 @AllArgsConstructor
 public class ApiError {
     private Instant timestamp;
-    private int     status;
-    private String  code;       // теперь это имя enum
-    private String  message;
-    private String  path;
+    private int status;
+    private String code;       // теперь это имя enum
+    private String message;
+    private String path;
 }

@@ -13,7 +13,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<ApiError> handleBusiness(BusinessException ex, HttpServletRequest req) {
-        var ec   = ex.getErrorCode();
+        var ec = ex.getErrorCode();
         var body = new ApiError(
                 Instant.now(),
                 ec.getStatus().value(),
