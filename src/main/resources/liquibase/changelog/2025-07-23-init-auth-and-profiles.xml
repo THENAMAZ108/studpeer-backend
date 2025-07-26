@@ -25,8 +25,8 @@
     </changeSet>
 
     <!-- 2. Пользователь -->
-    <changeSet id="2025-07-23-02-create-user" author="thenamaz">
-        <createTable tableName="user">
+    <changeSet id="2025-07-23-02-create-users" author="thenamaz">
+        <createTable tableName="users">
             <column name="id" type="UUID" defaultValueComputed="gen_random_uuid()">
                 <constraints primaryKey="true" nullable="false" primaryKeyName="user_pkey"/>
             </column>
@@ -77,7 +77,7 @@
 
         <addForeignKeyConstraint
                 baseTableName="user_role" baseColumnNames="user_id"
-                referencedTableName="user" referencedColumnNames="id"
+                referencedTableName="users" referencedColumnNames="id"
                 constraintName="fk_user_role_user" onDelete="CASCADE"/>
 
         <addForeignKeyConstraint
@@ -92,18 +92,16 @@
             <column name="user_id" type="UUID">
                 <constraints primaryKey="true" nullable="false" primaryKeyName="student_profile_pkey"/>
             </column>
-            <column name="group_name" type="VARCHAR(100)">
-                <constraints nullable="false"/>
-            </column>
-            <column name="enrollment_at" type="TIMESTAMP WITHOUT TIME ZONE">
-                <constraints nullable="false"/>
-            </column>
-            <column name="student_number" type="VARCHAR(50)"/>
+            <column name="university" type="VARCHAR(255)"/>
+            <column name="faculty" type="VARCHAR(255)"/>
+            <column name="course" type="INT"/>
+            <column name="stream" type="VARCHAR(100)"/>
+            <column name="group_name" type="VARCHAR(100)"/>
         </createTable>
 
         <addForeignKeyConstraint
                 baseTableName="student_profile" baseColumnNames="user_id"
-                referencedTableName="user" referencedColumnNames="id"
+                referencedTableName="users" referencedColumnNames="id"
                 constraintName="fk_student_profile_user" onDelete="CASCADE"/>
     </changeSet>
 
@@ -113,20 +111,14 @@
             <column name="user_id" type="UUID">
                 <constraints primaryKey="true" nullable="false" primaryKeyName="teacher_profile_pkey"/>
             </column>
-            <column name="position" type="VARCHAR(100)">
-                <constraints nullable="false"/>
-            </column>
-            <column name="organization" type="VARCHAR(255)">
-                <constraints nullable="false"/>
-            </column>
+            <column name="position" type="VARCHAR(100)"/>
+            <column name="organization" type="VARCHAR(255)"/>
             <column name="department" type="VARCHAR(255)"/>
-            <column name="education" type="VARCHAR(255)"/>
-            <column name="hired_at" type="TIMESTAMP WITHOUT TIME ZONE"/>
         </createTable>
 
         <addForeignKeyConstraint
                 baseTableName="teacher_profile" baseColumnNames="user_id"
-                referencedTableName="user" referencedColumnNames="id"
+                referencedTableName="users" referencedColumnNames="id"
                 constraintName="fk_teacher_profile_user" onDelete="CASCADE"/>
     </changeSet>
 </databaseChangeLog>
