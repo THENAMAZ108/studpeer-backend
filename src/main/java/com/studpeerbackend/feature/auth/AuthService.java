@@ -7,7 +7,6 @@ import com.studpeerbackend.feature.auth.data.RegistrationResultDTO;
 import com.studpeerbackend.feature.auth.data.RoleType;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,16 +18,16 @@ import java.util.UUID;
 @Slf4j
 public class AuthService {
 
-    private final AuthDAO authDAO;
-    private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    private final RegistrationDAO registrationDAO;
+    private final PasswordEncoder passwordEncoder;
 
     @Transactional
     public RegistrationResultDTO register(RegistrationRequest request) {
         validateEmail(request.getEmail());
         validateProfilePresence(request);
 
-        var userEntity = authDAO.insertUser(
-                AuthMapper.toUserCreationDTO(
+        var userEntity = registrationDAO.insertUser(
+                RegistrationMapper.toUserCreationDTO(
                         request,
                         passwordEncoder.encode(request.getPassword())
                 )
@@ -43,7 +42,7 @@ public class AuthService {
     }
 
     private void validateEmail(String email) {
-        if (authDAO.emailExists(email)) {
+        if (registrationDAO.emailExists(email)) {
             throw new BusinessException(ErrorCode.EMAIL_ALREADY_TAKEN);
         }
     }
@@ -67,17 +66,17 @@ public class AuthService {
     private RoleType persistProfileAndRole(UUID userId, RegistrationRequest request) {
         return switch (request.getRole()) {
             case STUDENT -> {
-                authDAO.insertStudentProfile(
-                        AuthMapper.toStudentCreationDTO(userId, request.getStudentProfile())
+                registrationDAO.insertStudentProfile(
+                        RegistrationMapper.toStudentCreationDTO(userId, request.getStudentProfile())
                 );
-                authDAO.insertUserRole(userId, RoleType.STUDENT.name());
+                registrationDAO.insertUserRole(userId, RoleType.STUDENT.name());
                 yield RoleType.STUDENT;
             }
             case TEACHER -> {
-                authDAO.insertTeacherProfile(
-                        AuthMapper.toTeacherCreationDTO(userId, request.getTeacherProfile())
+                registrationDAO.insertTeacherProfile(
+                        RegistrationMapper.toTeacherCreationDTO(userId, request.getTeacherProfile())
                 );
-                authDAO.insertUserRole(userId, RoleType.TEACHER.name());
+                registrationDAO.insertUserRole(userId, RoleType.TEACHER.name());
                 yield RoleType.TEACHER;
             }
         };

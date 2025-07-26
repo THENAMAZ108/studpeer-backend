@@ -1,13 +1,16 @@
 package com.studpeerbackend.feature.auth;
 
-import com.studpeerbackend.feature.auth.data.*;
+import com.studpeerbackend.feature.auth.data.RegistrationRequest;
+import com.studpeerbackend.feature.auth.data.StudentCreationDTO;
+import com.studpeerbackend.feature.auth.data.TeacherCreationDTO;
+import com.studpeerbackend.feature.auth.data.UserCreationDTO;
 import lombok.experimental.UtilityClass;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 @UtilityClass
-public class AuthMapper {
+public class RegistrationMapper {
 
     public static UserCreationDTO toUserCreationDTO(RegistrationRequest request, String passwordHash) {
         var now = LocalDateTime.now();
