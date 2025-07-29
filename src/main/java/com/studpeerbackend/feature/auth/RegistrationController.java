@@ -16,14 +16,14 @@ import java.net.URI;
 @RestController
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
-public class AuthController {
+public class RegistrationController {
 
-    private final AuthService authService;
+    private final RegistrationService registrationService;
 
     @PostMapping("/register")
     public ResponseEntity<RegistrationResultDTO> register(@Valid @RequestBody RegistrationRequest request) {
 
-        var resultDTO = authService.register(request);
+        var resultDTO = registrationService.register(request);
 
         URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()                    // /api/auth/register

@@ -16,7 +16,7 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 @Slf4j
-public class AuthService {
+public class RegistrationService {
 
     private final RegistrationDAO registrationDAO;
     private final PasswordEncoder passwordEncoder;

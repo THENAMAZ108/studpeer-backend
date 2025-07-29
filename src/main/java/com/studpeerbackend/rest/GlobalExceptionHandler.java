@@ -23,7 +23,5 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(ec.getStatus()).body(body);
     }
-
-    // … остальной код без изменений
 }
 

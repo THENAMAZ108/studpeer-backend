@@ -1,4 +1,4 @@
-package com.studpeerbackend.feature.teacher.data;
+package com.studpeerbackend.feature.teacher;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
