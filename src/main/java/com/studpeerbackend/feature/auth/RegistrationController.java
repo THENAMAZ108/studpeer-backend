@@ -11,21 +11,19 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import java.net.URI;
-
 @RestController
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
-public class AuthController {
+public class RegistrationController {
 
-    private final AuthService authService;
+    private final RegistrationService registrationService;
 
     @PostMapping("/register")
     public ResponseEntity<RegistrationResultDTO> register(@Valid @RequestBody RegistrationRequest request) {
 
-        var resultDTO = authService.register(request);
+        var resultDTO = registrationService.register(request);
 
-        URI location = ServletUriComponentsBuilder
+        var location = ServletUriComponentsBuilder
                 .fromCurrentRequest()                    // /api/auth/register
                 .replacePath("/api/users/{id}")          // → /api/users/{id}
                 .buildAndExpand(resultDTO.getUserId())

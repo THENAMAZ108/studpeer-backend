@@ -14,6 +14,11 @@
 
     <!-- 1. Справочник ролей -->
     <changeSet id="2025-07-23-01-create-role" author="thenamaz">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="role"/>
+            </not>
+        </preConditions>
         <createTable tableName="role">
             <column name="id" type="SERIAL">
                 <constraints primaryKey="true" nullable="false"/>
@@ -26,6 +31,11 @@
 
     <!-- 2. Пользователь -->
     <changeSet id="2025-07-23-02-create-users" author="thenamaz">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="users"/>
+            </not>
+        </preConditions>
         <createTable tableName="users">
             <column name="id" type="UUID" defaultValueComputed="gen_random_uuid()">
                 <constraints primaryKey="true" nullable="false" primaryKeyName="user_pkey"/>
@@ -61,6 +71,11 @@
 
     <!-- 3. Связь many-to-many: user_role -->
     <changeSet id="2025-07-23-03-create-user-role" author="thenamaz">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="user_role"/>
+            </not>
+        </preConditions>
         <createTable tableName="user_role">
             <column name="user_id" type="UUID">
                 <constraints nullable="false"/>
@@ -88,6 +103,11 @@
 
     <!-- 4. Профиль студента -->
     <changeSet id="2025-07-23-04-create-student-profile" author="thenamaz">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="student_profile"/>
+            </not>
+        </preConditions>
         <createTable tableName="student_profile">
             <column name="user_id" type="UUID">
                 <constraints primaryKey="true" nullable="false" primaryKeyName="student_profile_pkey"/>
@@ -107,6 +127,11 @@
 
     <!-- 5. Профиль преподавателя -->
     <changeSet id="2025-07-23-05-create-teacher-profile" author="thenamaz">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="teacher_profile"/>
+            </not>
+        </preConditions>
         <createTable tableName="teacher_profile">
             <column name="user_id" type="UUID">
                 <constraints primaryKey="true" nullable="false" primaryKeyName="teacher_profile_pkey"/>
