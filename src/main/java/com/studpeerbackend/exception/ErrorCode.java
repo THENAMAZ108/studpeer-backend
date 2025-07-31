@@ -1,28 +1,33 @@
 package com.studpeerbackend.exception;
-
 import lombok.Getter;
 import org.springframework.http.HttpStatus;
-
 @Getter
 public enum ErrorCode {
-    EMAIL_ALREADY_TAKEN(HttpStatus.CONFLICT, "Пользователь с таким email уже зарегистрирован"),
-    STUDENT_PROFILE_MISSING(HttpStatus.BAD_REQUEST, "Не заполнены данные профиля студента"),
-    TEACHER_PROFILE_MISSING(HttpStatus.BAD_REQUEST, "Не заполнены данные профиля преподавателя"),
-    ROLE_NOT_SUPPORTED(HttpStatus.BAD_REQUEST, "Указанный тип роли не поддерживается");
+    //=== Registration errors ===
+    EMAIL_ALREADY_TAKEN(HttpStatus.CONFLICT,"Пользователь с таким email уже зарегистрирован"),
+    STUDENT_PROFILE_MISSING(HttpStatus.BAD_REQUEST,"Не заполнены данные профиля студента"),
+    TEACHER_PROFILE_MISSING(HttpStatus.BAD_REQUEST,"Не заполнены данные профиля преподавателя"),
+    ROLE_NOT_SUPPORTED(HttpStatus.BAD_REQUEST,"Указанный тип роли не поддерживается"),
+
+    //=== course errors ===
+    COURSE_ALREADY_EXISTS(HttpStatus.CONFLICT,"Курс с таким названием уже существует"),
+
+    //=== User access errors ===
+    USER_NOT_FOUND(HttpStatus.NOT_FOUND,"Пользователь не найден"),
+    USER_NOT_TEACHER(HttpStatus.FORBIDDEN,"Пользователь не имеет роли преподавателя"),
+
+    //=== Internal server errors ===
+    INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR,"An unexpected internal error occurred");
 
     private final HttpStatus status;
     private final String message;
 
-    ErrorCode(HttpStatus status, String message) {
-        this.status = status;
-        this.message = message;
+    ErrorCode(HttpStatus status,String message){
+        this.status=status;
+        this.message=message;
     }
 
-    /**
-     * Возвращает код ошибки — просто имя enum’а.
-     * Можно вызывать getCode() вместо name(), если нужно.
-     */
-    public String getCode() {
+    public String getCode(){
         return this.name();
     }
 }

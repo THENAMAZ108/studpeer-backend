@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 @RestController
 @RequestMapping("/api/teacher")
@@ -20,7 +21,17 @@ public class CourseController {
 
     @PostMapping("/course")
     public ResponseEntity<CourseCreationResultDTO> create(@RequestBody @Valid CourseCreationRequest request) {
-        return null;
+        CourseCreationResultDTO result = courseService.createCourse(request);
+
+        var location = ServletUriComponentsBuilder
+                .fromCurrentRequest()                // /api/teacher/course
+                .replacePath("/api/teacher/course/{id}")
+                .buildAndExpand(result.getId())
+                .toUri();
+
+        return ResponseEntity
+                .created(location)
+                .body(result);
     }
 
 //    @PutMapping("/course")

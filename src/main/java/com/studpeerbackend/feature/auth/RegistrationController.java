@@ -11,8 +11,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import java.net.URI;
-
 @RestController
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
@@ -25,7 +23,7 @@ public class RegistrationController {
 
         var resultDTO = registrationService.register(request);
 
-        URI location = ServletUriComponentsBuilder
+        var location = ServletUriComponentsBuilder
                 .fromCurrentRequest()                    // /api/auth/register
                 .replacePath("/api/users/{id}")          // → /api/users/{id}
                 .buildAndExpand(resultDTO.getUserId())

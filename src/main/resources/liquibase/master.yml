@@ -1,3 +1,5 @@
 databaseChangeLog:
   - include:
-      file: classpath:liquibase/changelog/2025-07-23-init-auth-and-profiles.xml
+      file: classpath:liquibase/changelog/2025-07-23-auth-and-profiles.xml
+  - include:
+      file: classpath:liquibase/changelog/2025-07-31-courses-1.xml

@@ -1,6 +1,6 @@
 package com.studpeerbackend.feature.auth;
 
-import com.studpeerbackend.db.entity.UserEntity;
+import com.studpeerbackend.db.entity.user.UserEntity;
 import com.studpeerbackend.feature.auth.data.StudentCreationDTO;
 import com.studpeerbackend.feature.auth.data.TeacherCreationDTO;
 import com.studpeerbackend.feature.auth.data.UserCreationDTO;
@@ -59,7 +59,7 @@ public interface RegistrationDAO {
                   FROM role
                  WHERE id IN (SELECT role_id FROM inserted)
             """)
-    String insertUserRole(
+    void insertUserRole(
             @Bind("userId") UUID userId,
             @Bind("roleName") String roleName
     );

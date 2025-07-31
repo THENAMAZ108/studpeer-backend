@@ -33,7 +33,7 @@ public class RegistrationService {
                 )
         );
 
-        RoleType assignedRole = persistProfileAndRole(userEntity.getId(), request);
+        var assignedRole = persistProfileAndRole(userEntity.getId(), request);
 
         return RegistrationResultDTO.builder()
                 .userId(userEntity.getId())
@@ -43,6 +43,7 @@ public class RegistrationService {
 
     private void validateEmail(String email) {
         if (registrationDAO.emailExists(email)) {
+            log.warn("Attempt to register with already taken email='{}'", email);
             throw new BusinessException(ErrorCode.EMAIL_ALREADY_TAKEN);
         }
     }
@@ -51,15 +52,20 @@ public class RegistrationService {
         switch (request.getRole()) {
             case STUDENT -> {
                 if (request.getStudentProfile() == null) {
+                    log.warn("Missing studentProfile in request for email='{}'", request.getEmail());
                     throw new BusinessException(ErrorCode.STUDENT_PROFILE_MISSING);
                 }
             }
             case TEACHER -> {
                 if (request.getTeacherProfile() == null) {
+                    log.warn("Missing teacherProfile in request for email='{}'", request.getEmail());
                     throw new BusinessException(ErrorCode.TEACHER_PROFILE_MISSING);
                 }
             }
-            default -> throw new BusinessException(ErrorCode.ROLE_NOT_SUPPORTED);
+            default -> {
+                log.error("Unsupported role '{}' for email='{}'", request.getRole(), request.getEmail());
+                throw new BusinessException(ErrorCode.ROLE_NOT_SUPPORTED);
+            }
         }
     }
 
@@ -82,5 +88,3 @@ public class RegistrationService {
         };
     }
 }
-
-
