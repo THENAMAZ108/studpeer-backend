@@ -1,6 +1,6 @@
 package com.studpeerbackend.feature.teacher.course.creation;
 
-import com.studpeerbackend.db.entity.course.CourseEntity;
+import com.studpeerbackend.common.CommonDAO;
 import com.studpeerbackend.exception.BusinessException;
 import com.studpeerbackend.exception.ErrorCode;
 import com.studpeerbackend.feature.teacher.course.creation.data.CourseCreationRequest;
@@ -17,21 +17,31 @@ import java.util.UUID;
 @Slf4j
 public class CourseCreationService {
 
+    private final CommonDAO commonDAO;
     private final CourseCreationDAO courseCreationDAO;
 
     @Transactional
-    public CourseCreationResultDTO createCourse(CourseCreationRequest request) {
-        validateUser(request.getCreatedBy());
-        validateTeacherRole(request.getCreatedBy());
-        validateTitleUniqueForTeacher(request.getTitle(), request.getCreatedBy());
+    public CourseCreationResultDTO createCourse(CourseCreationRequest request, String email) {
 
-        CourseEntity course = courseCreationDAO.insertCourse(request);
+        var teacherId = commonDAO.findUserIdByEmail(email)
+                .orElseThrow(() -> {
+                    log.warn("User with email={} not found", email);
+                    return new BusinessException(ErrorCode.USER_NOT_FOUND);
+                });
 
-        if (!courseCreationDAO.isParticipant(course.getId(), request.getCreatedBy())) {
-            courseCreationDAO.insertParticipant(course.getId(), request.getCreatedBy());
+        validateUser(teacherId);
+        validateTeacherRole(teacherId);
+        validateTitleUniqueForTeacher(request.getTitle(), teacherId);
+
+        var courseCreationDTO = CourseCreationMapper.toCourseCreationDTO(request, teacherId);
+
+        var course = courseCreationDAO.insertCourse(courseCreationDTO);
+
+        if (!courseCreationDAO.isParticipant(course.getId(), teacherId)) {
+            courseCreationDAO.insertParticipant(course.getId(), teacherId);
         }
 
-        return toResultDTO(course);
+        return CourseCreationMapper.toResultDTO(course);
     }
 
     private void validateUser(UUID userId) {
@@ -53,17 +63,5 @@ public class CourseCreationService {
             log.warn("Teacher {} already has a course titled '{}'", teacherId, title);
             throw new BusinessException(ErrorCode.COURSE_ALREADY_EXISTS);
         }
-    }
-
-    private CourseCreationResultDTO toResultDTO(CourseEntity entity) {
-        return CourseCreationResultDTO.builder()
-                .id(entity.getId())
-                .title(entity.getTitle())
-                .description(entity.getDescription())
-                .createdBy(entity.getCreatedBy())
-                .createdAt(entity.getCreatedAt())
-                .updatedAt(entity.getUpdatedAt())
-                .isActive(entity.getIsActive())
-                .build();
     }
 }

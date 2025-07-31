@@ -59,7 +59,7 @@ public interface RegistrationDAO {
                   FROM role
                  WHERE id IN (SELECT role_id FROM inserted)
             """)
-    void insertUserRole(
+    String insertUserRole(
             @Bind("userId") UUID userId,
             @Bind("roleName") String roleName
     );
