@@ -1,7 +1,7 @@
 package com.studpeerbackend.feature.teacher.course.creation;
 
 import com.studpeerbackend.db.entity.course.CourseEntity;
-import com.studpeerbackend.feature.teacher.course.creation.data.CourseCreationRequest;
+import com.studpeerbackend.feature.teacher.course.creation.data.CourseCreationDTO;
 import org.jdbi.v3.spring.JdbiRepository;
 import org.jdbi.v3.sqlobject.config.RegisterBeanMapper;
 import org.jdbi.v3.sqlobject.customizer.Bind;
@@ -50,7 +50,7 @@ public interface CourseCreationDAO {
         """)
     @GetGeneratedKeys
     @RegisterBeanMapper(CourseEntity.class)
-    CourseEntity insertCourse(@BindBean CourseCreationRequest dto);
+    CourseEntity insertCourse(@BindBean CourseCreationDTO dto);
 
     // Проверка, что у данного преподавателя нет курса с таким же title
     @SqlQuery("""

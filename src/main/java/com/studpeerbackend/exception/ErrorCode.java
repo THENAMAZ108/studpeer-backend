@@ -1,6 +1,8 @@
 package com.studpeerbackend.exception;
+
 import lombok.Getter;
 import org.springframework.http.HttpStatus;
+
 @Getter
 public enum ErrorCode {
     //=== Registration errors ===

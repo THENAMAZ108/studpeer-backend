@@ -6,7 +6,11 @@ import com.studpeerbackend.feature.teacher.course.creation.data.CourseCreationRe
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 @RestController
@@ -20,8 +24,11 @@ public class CourseController {
 //    private final CourseDeletionService courseDeletionService;
 
     @PostMapping("/course")
-    public ResponseEntity<CourseCreationResultDTO> create(@RequestBody @Valid CourseCreationRequest request) {
-        CourseCreationResultDTO result = courseService.createCourse(request);
+    public ResponseEntity<CourseCreationResultDTO> create(@RequestBody @Valid CourseCreationRequest request,
+                                                          Authentication authentication) {
+        String email = authentication.getName();
+
+        CourseCreationResultDTO result = courseService.createCourse(request, email);
 
         var location = ServletUriComponentsBuilder
                 .fromCurrentRequest()                // /api/teacher/course
@@ -40,7 +47,7 @@ public class CourseController {
 //    }
 //
 //    @GetMapping("/course/{id}")
-//    public ResponseEntity<CourseDTO> get(@PathVariable Long id) {
+//    public ResponseEntity<CourseDTO> get(@PathVariable UUID id) {
 //        return null;
 //    }
 //
