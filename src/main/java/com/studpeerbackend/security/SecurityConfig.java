@@ -1,5 +1,6 @@
 package com.studpeerbackend.security;
 
+import com.studpeerbackend.common.CommonDAO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -23,15 +24,14 @@ public class SecurityConfig {
     private final CustomUserDetailsService userDetailsService;
     private final JwtService jwtService;
     private final JwtAuthorizationFilter jwtAuthorizationFilter;
+    private final CommonDAO commonDAO;
 
     @Bean
     public AuthenticationManager authenticationManager(HttpSecurity http) throws Exception {
-        // 1) Создаём DaoAuthenticationProvider и «скармливаем» наш UserDetailsService + PasswordEncoder
         DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
         authProvider.setUserDetailsService(userDetailsService);
         authProvider.setPasswordEncoder(passwordEncoder());
 
-        // 2) Регистрируем провайдер в AuthenticationManagerBuilder
         AuthenticationManagerBuilder builder =
                 http.getSharedObject(AuthenticationManagerBuilder.class);
         builder.authenticationProvider(authProvider);
@@ -40,32 +40,24 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        // Получаем сконфигурированный AuthenticationManager
         AuthenticationManager authManager = authenticationManager(http);
 
-        // Настраиваем фильтр логина на /api/auth/login
         JwtAuthenticationFilter jwtAuthFilter =
-                new JwtAuthenticationFilter(authManager, jwtService);
+                new JwtAuthenticationFilter(authManager, jwtService, commonDAO);
         jwtAuthFilter.setFilterProcessesUrl("/api/auth/login");
 
         http
-                // без CSRF (REST API)
                 .csrf(AbstractHttpConfigurer::disable)
-                // stateless-сессии
                 .sessionManagement(sess ->
                         sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                // передаём AuthenticationManager
                 .authenticationManager(authManager)
-                // правила доступа
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/api/student/**").hasRole("STUDENT")
                         .requestMatchers("/api/teacher/**").hasRole("TEACHER")
                         .anyRequest().authenticated()
                 )
-                // фильтр логина
                 .addFilter(jwtAuthFilter)
-                // фильтр валидации JWT перед UsernamePasswordAuthenticationFilter
                 .addFilterBefore(jwtAuthorizationFilter,
                         UsernamePasswordAuthenticationFilter.class);
 

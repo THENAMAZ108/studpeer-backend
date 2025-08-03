@@ -1,4 +1,6 @@
 package com.studpeerbackend.security.data;
 
-public record LoginResponse(String token) {
+import java.util.UUID;
+
+public record LoginResponse(String token, UUID userId, String email, String role) {
 }
