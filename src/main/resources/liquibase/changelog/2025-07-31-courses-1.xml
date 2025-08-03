@@ -16,7 +16,7 @@
         </preConditions>
         <createTable tableName="course">
             <column name="id" type="UUID" defaultValueComputed="gen_random_uuid()">
-                <constraints primaryKey="true" nullable="false" />
+                <constraints primaryKey="true" nullable="false"/>
             </column>
             <column name="title" type="VARCHAR(255)">
                 <constraints nullable="false"/>

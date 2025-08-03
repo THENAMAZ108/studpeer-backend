@@ -9,7 +9,8 @@
 
     <changeSet id="2025-07-23-00-create-pgcrypto" author="thenamaz">
         <comment>Включаем расширение pgcrypto для gen_random_uuid()</comment>
-        <sql>CREATE EXTENSION IF NOT EXISTS pgcrypto;</sql>
+        <sql>CREATE
+        EXTENSION IF NOT EXISTS pgcrypto;</sql>
     </changeSet>
 
     <!-- 1. Справочник ролей -->

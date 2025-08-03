@@ -19,6 +19,13 @@ spring:
           default:
             logger-level: full
 
+server:
+  servlet:
+    encoding:
+      enabled: true
+      charset: UTF-8
+      force: true
+
 logging:
   level:
     com.studpeerbackend: DEBUG

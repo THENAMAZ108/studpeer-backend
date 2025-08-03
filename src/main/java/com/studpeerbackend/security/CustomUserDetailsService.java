@@ -1,5 +1,6 @@
 package com.studpeerbackend.security;
 
+import com.studpeerbackend.common.CommonDAO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
@@ -16,6 +17,7 @@ import java.util.stream.Collectors;
 public class CustomUserDetailsService implements UserDetailsService {
 
     private final AuthUserDAO authUserDAO;
+    private final CommonDAO commonDAO;
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
@@ -26,7 +28,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         }
 
         // 2) Достаём роли из БД
-        List<String> roles = authUserDAO.findRoles(email);
+        List<String> roles = commonDAO.findRoles(email);
 
         // 3) Мапим в SimpleGrantedAuthority с префиксом ROLE_
         List<SimpleGrantedAuthority> authorities = roles.stream()
