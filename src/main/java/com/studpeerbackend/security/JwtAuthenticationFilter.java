@@ -40,17 +40,9 @@ public class JwtAuthenticationFilter extends UsernamePasswordAuthenticationFilte
                                                 HttpServletResponse response)
             throws AuthenticationException {
         try (var inputStream = request.getInputStream()) {
-            LoginRequest dto = objectMapper.readValue(inputStream, LoginRequest.class);
+            var loginRequest = objectMapper.readValue(inputStream, LoginRequest.class);
 
-            log.info("AUTH ATTEMPT : email={}, method={}, uri={}, client={}, payload={}",
-                    dto.email(),
-                    request.getMethod(),
-                    request.getRequestURI(),
-                    request.getRemoteAddr(),
-                    objectMapper.writeValueAsString(dto)
-            );
-
-            var authToken = new UsernamePasswordAuthenticationToken(dto.email(), dto.password());
+            var authToken = new UsernamePasswordAuthenticationToken(loginRequest.email(), loginRequest.password());
             return this.getAuthenticationManager().authenticate(authToken);
 
         } catch (IOException e) {
