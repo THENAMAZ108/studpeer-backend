@@ -18,10 +18,9 @@ import java.util.List;
 @Service
 public class JwtService {
 
-    // Ключ должен быть не менее 256 бит
     private final SecretKey key = Keys.hmacShaKeyFor(
             "ОченьОченьСекретныйКлючОченьОченьСекретныйКлюч".getBytes());
-    private final long validityInMs = Duration.ofSeconds(3600).toMillis();
+    private final long validityInMs = Duration.ofSeconds(120).toMillis();
 
     public String generateToken(Authentication auth) {
         Instant now = Instant.now();

@@ -15,21 +15,6 @@ import java.util.UUID;
 @JdbiRepository
 public interface CourseCreationDAO {
 
-    // 1. Проверка, что пользователь существует
-    @SqlQuery("SELECT COUNT(*) > 0 FROM users WHERE id = :userId")
-    Boolean userExists(@Bind("userId") UUID userId);
-
-    // 2. Проверка роли преподавателя (глобальная роль TEACHER)
-    @SqlQuery("""
-            SELECT COUNT(*) > 0
-              FROM user_role ur
-              JOIN role r ON ur.role_id = r.id
-             WHERE ur.user_id = :userId
-               AND r.name   = 'TEACHER'
-            """)
-    Boolean isTeacher(@Bind("userId") UUID userId);
-
-    // 3. Создание курса и возврат всей сущности
     @SqlUpdate("""
             INSERT INTO course (
               title,
@@ -52,7 +37,6 @@ public interface CourseCreationDAO {
     @RegisterBeanMapper(CourseEntity.class)
     CourseEntity insertCourse(@BindBean CourseCreationDTO dto);
 
-    // Проверка, что у данного преподавателя нет курса с таким же title
     @SqlQuery("""
             SELECT COUNT(*) > 0
               FROM course
@@ -64,7 +48,6 @@ public interface CourseCreationDAO {
             @Bind("teacherId") UUID teacherId
     );
 
-    // 5. Проверка, что пользователь уже участник курса
     @SqlQuery("""
             SELECT COUNT(*) > 0
               FROM course_participant
@@ -76,7 +59,6 @@ public interface CourseCreationDAO {
             @Bind("userId") UUID userId
     );
 
-    // 6. Добавление участника в курс
     @SqlUpdate("""
             INSERT INTO course_participant (
               course_id,

@@ -13,6 +13,7 @@ public enum ErrorCode {
 
     //=== course errors ===
     COURSE_ALREADY_EXISTS(HttpStatus.CONFLICT, "Курс с таким названием уже существует"),
+    COURSE_NOT_FOUND(HttpStatus.NOT_FOUND, "Курс не найден"),
 
     //=== User access errors ===
     USER_NOT_FOUND(HttpStatus.NOT_FOUND, "Пользователь не найден"),
