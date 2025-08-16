@@ -4,7 +4,7 @@ import com.studpeerbackend.common.CommonDAO;
 import com.studpeerbackend.exception.BusinessException;
 import com.studpeerbackend.exception.ErrorCode;
 import com.studpeerbackend.feature.teacher.course.creation.data.CourseCreationRequest;
-import com.studpeerbackend.feature.teacher.course.creation.data.CourseCreationResultDTO;
+import com.studpeerbackend.feature.teacher.course.creation.data.CourseCreationResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -21,7 +21,7 @@ public class CourseCreationService {
     private final CourseCreationDAO courseCreationDAO;
 
     @Transactional
-    public CourseCreationResultDTO createCourse(CourseCreationRequest request, String email) {
+    public CourseCreationResponse createCourse(CourseCreationRequest request, String email) {
 
         var teacherId = commonDAO.findUserIdByEmail(email)
                 .orElseThrow(() -> {
@@ -39,7 +39,7 @@ public class CourseCreationService {
             courseCreationDAO.insertParticipant(course.getId(), teacherId);
         }
 
-        return CourseCreationMapper.toResultDTO(course);
+        return CourseCreationMapper.toResponse(course);
     }
 
     private void validateTitleUniqueForTeacher(String title, UUID teacherId) {

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+          http://www.liquibase.org/xml/ns/dbchangelog
+          http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+
+    <changeSet id="2025-08-10-01-create-invitation" author="thenamaz">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="invitation"/>
+            </not>
+        </preConditions>
+
+        <createTable tableName="invitation">
+            <column name="id" type="UUID" defaultValueComputed="gen_random_uuid()">
+                <constraints primaryKey="true" nullable="false" primaryKeyName="invitation_pkey"/>
+            </column>
+
+            <column name="course_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="invited_by" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="email" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="status" type="VARCHAR(50)" defaultValue="PENDING">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="created_at" type="TIMESTAMP WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="updated_at" type="TIMESTAMP WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="expires_at" type="TIMESTAMP WITHOUT TIME ZONE"/>
+        </createTable>
+
+        <addUniqueConstraint
+                tableName="invitation"
+                columnNames="course_id, email"
+                constraintName="invitation_course_email_uq"/>
+
+        <addForeignKeyConstraint
+                baseTableName="invitation" baseColumnNames="course_id"
+                referencedTableName="course" referencedColumnNames="id"
+                constraintName="fk_invitation_course" onDelete="CASCADE"/>
+
+        <addForeignKeyConstraint
+                baseTableName="invitation" baseColumnNames="invited_by"
+                referencedTableName="users" referencedColumnNames="id"
+                constraintName="fk_invitation_user" onDelete="CASCADE"/>
+    </changeSet>
+
+</databaseChangeLog>

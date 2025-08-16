@@ -1,4 +1,4 @@
-package com.studpeerbackend.db.entity.course;
+package com.studpeerbackend.db.entity;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

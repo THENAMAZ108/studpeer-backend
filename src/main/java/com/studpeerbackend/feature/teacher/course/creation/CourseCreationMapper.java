@@ -1,9 +1,9 @@
 package com.studpeerbackend.feature.teacher.course.creation;
 
-import com.studpeerbackend.db.entity.course.CourseEntity;
+import com.studpeerbackend.db.entity.CourseEntity;
 import com.studpeerbackend.feature.teacher.course.creation.data.CourseCreationDTO;
 import com.studpeerbackend.feature.teacher.course.creation.data.CourseCreationRequest;
-import com.studpeerbackend.feature.teacher.course.creation.data.CourseCreationResultDTO;
+import com.studpeerbackend.feature.teacher.course.creation.data.CourseCreationResponse;
 import lombok.experimental.UtilityClass;
 
 import java.util.UUID;
@@ -11,8 +11,8 @@ import java.util.UUID;
 @UtilityClass
 public class CourseCreationMapper {
 
-    public static CourseCreationResultDTO toResultDTO(CourseEntity entity) {
-        return CourseCreationResultDTO.builder()
+    public static CourseCreationResponse toResponse(CourseEntity entity) {
+        return CourseCreationResponse.builder()
                 .id(entity.getId())
                 .title(entity.getTitle())
                 .description(entity.getDescription())

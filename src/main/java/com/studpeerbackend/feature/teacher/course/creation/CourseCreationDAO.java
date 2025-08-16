@@ -1,6 +1,6 @@
 package com.studpeerbackend.feature.teacher.course.creation;
 
-import com.studpeerbackend.db.entity.course.CourseEntity;
+import com.studpeerbackend.db.entity.CourseEntity;
 import com.studpeerbackend.feature.teacher.course.creation.data.CourseCreationDTO;
 import org.jdbi.v3.spring.JdbiRepository;
 import org.jdbi.v3.sqlobject.config.RegisterBeanMapper;

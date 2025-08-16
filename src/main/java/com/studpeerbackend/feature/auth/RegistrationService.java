@@ -3,7 +3,7 @@ package com.studpeerbackend.feature.auth;
 import com.studpeerbackend.exception.BusinessException;
 import com.studpeerbackend.exception.ErrorCode;
 import com.studpeerbackend.feature.auth.data.RegistrationRequest;
-import com.studpeerbackend.feature.auth.data.RegistrationResultDTO;
+import com.studpeerbackend.feature.auth.data.RegistrationResponse;
 import com.studpeerbackend.feature.auth.data.RoleType;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -22,7 +22,7 @@ public class RegistrationService {
     private final PasswordEncoder passwordEncoder;
 
     @Transactional
-    public RegistrationResultDTO register(RegistrationRequest request) {
+    public RegistrationResponse register(RegistrationRequest request) {
         validateEmail(request.getEmail());
         validateProfilePresence(request);
 
@@ -35,7 +35,7 @@ public class RegistrationService {
 
         var assignedRole = persistProfileAndRole(userEntity.getId(), request);
 
-        return RegistrationResultDTO.builder()
+        return RegistrationResponse.builder()
                 .userId(userEntity.getId())
                 .role(assignedRole)
                 .build();

@@ -19,6 +19,11 @@ public enum ErrorCode {
     USER_NOT_FOUND(HttpStatus.NOT_FOUND, "Пользователь не найден"),
     USER_NOT_TEACHER(HttpStatus.FORBIDDEN, "Пользователь не имеет роли преподавателя"),
 
+    //=== invitation errors ===
+    EMAIL_BELONGS_TO_TEACHER(HttpStatus.CONFLICT, "Нельзя приглашать преподавателя или ассистента курса"),
+    ALREADY_ENROLLED(HttpStatus.CONFLICT, "Пользователь уже записан на курс"),
+    INVITATION_ALREADY_EXISTS_ACTIVE(HttpStatus.CONFLICT, "Активное приглашение уже существует"),
+
     //=== Internal server errors ===
     INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected internal error occurred");
 
