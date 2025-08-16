@@ -1,4 +1,4 @@
-package com.studpeerbackend.feature.teacher.course.creation.data;
+package com.studpeerbackend.feature.teacher.course.retrieval.data;
 
 import lombok.Builder;
 import lombok.Data;
@@ -8,7 +8,7 @@ import java.util.UUID;
 
 @Data
 @Builder
-public class CourseCreationResultDTO {
+public class CourseRetrievalResponse {
     private UUID id;
     private String title;
     private String description;

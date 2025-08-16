@@ -7,7 +7,7 @@ import java.util.UUID;
 
 @Data
 @Builder(toBuilder = true)
-public class RegistrationResultDTO {
+public class RegistrationResponse {
     private UUID userId;
     private RoleType role;
 }

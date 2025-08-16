@@ -35,8 +35,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> handleGeneric(Exception ex, HttpServletRequest req) {
         log.error(
-                "Unhandled exception at path={} with message={}",
-                req.getRequestURI(), ex.getMessage());
+                "At path={} Unhandled {}: {}",
+                req.getRequestURI(), ex.getClass().getSimpleName(), ex.getMessage(), ex);
 
         ErrorCode ec = ErrorCode.INTERNAL_SERVER_ERROR;
 

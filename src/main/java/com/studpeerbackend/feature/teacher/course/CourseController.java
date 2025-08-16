@@ -2,9 +2,9 @@ package com.studpeerbackend.feature.teacher.course;
 
 import com.studpeerbackend.feature.teacher.course.creation.CourseCreationService;
 import com.studpeerbackend.feature.teacher.course.creation.data.CourseCreationRequest;
-import com.studpeerbackend.feature.teacher.course.creation.data.CourseCreationResultDTO;
+import com.studpeerbackend.feature.teacher.course.creation.data.CourseCreationResponse;
 import com.studpeerbackend.feature.teacher.course.retrieval.CourseRetrievalService;
-import com.studpeerbackend.feature.teacher.course.retrieval.data.CourseRetrievalResultDTO;
+import com.studpeerbackend.feature.teacher.course.retrieval.data.CourseRetrievalResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -25,8 +25,8 @@ private final CourseRetrievalService courseRetrievalService;
 //    private final CourseDeletionService courseDeletionService;
 
     @PostMapping("/course")
-    public ResponseEntity<CourseCreationResultDTO> create(@RequestBody @Valid CourseCreationRequest request,
-                                                          Authentication authentication) {
+    public ResponseEntity<CourseCreationResponse> create(@RequestBody @Valid CourseCreationRequest request,
+                                                         Authentication authentication) {
         var email = authentication.getName();
 
         var result = courseService.createCourse(request, email);
@@ -39,7 +39,7 @@ private final CourseRetrievalService courseRetrievalService;
 //    }
 
     @GetMapping("/course/{courseId}")
-    public ResponseEntity<CourseRetrievalResultDTO> get(@PathVariable UUID courseId, Authentication authentication) {
+    public ResponseEntity<CourseRetrievalResponse> get(@PathVariable UUID courseId, Authentication authentication) {
         var email = authentication.getName();
 
         var result = courseRetrievalService.getById(courseId, email);
@@ -47,7 +47,7 @@ private final CourseRetrievalService courseRetrievalService;
     }
 
     @GetMapping("/course")
-    public ResponseEntity<List<CourseRetrievalResultDTO>> getAll(Authentication authentication) {
+    public ResponseEntity<List<CourseRetrievalResponse>> getAll(Authentication authentication) {
         var email = authentication.getName();
 
         var result = courseRetrievalService.getAll(email);

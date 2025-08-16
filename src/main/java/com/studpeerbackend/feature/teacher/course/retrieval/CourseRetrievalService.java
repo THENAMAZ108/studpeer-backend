@@ -3,7 +3,7 @@ package com.studpeerbackend.feature.teacher.course.retrieval;
 import com.studpeerbackend.common.CommonDAO;
 import com.studpeerbackend.exception.BusinessException;
 import com.studpeerbackend.exception.ErrorCode;
-import com.studpeerbackend.feature.teacher.course.retrieval.data.CourseRetrievalResultDTO;
+import com.studpeerbackend.feature.teacher.course.retrieval.data.CourseRetrievalResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -19,14 +19,14 @@ public class CourseRetrievalService {
     private final CourseRetrievalDAO courseRetrievalDAO;
     private final CommonDAO commonDAO;
 
-    public List<CourseRetrievalResultDTO> getAll(String email) {
+    public List<CourseRetrievalResponse> getAll(String email) {
         var teacherId = getTeacherId(email);
 
         var courseEntityList = courseRetrievalDAO.listCoursesByTeacher(teacherId);
-        return CourseRetrievalMapper.toResultDTOList(courseEntityList);
+        return CourseRetrievalMapper.toResponse(courseEntityList);
     }
 
-    public CourseRetrievalResultDTO getById(UUID courseId, String email) {
+    public CourseRetrievalResponse getById(UUID courseId, String email) {
         var teacherId = getTeacherId(email);
 
         var courseEntity = courseRetrievalDAO.getCourseById(courseId, teacherId)
@@ -35,7 +35,7 @@ public class CourseRetrievalService {
                     return new BusinessException(ErrorCode.COURSE_NOT_FOUND);
                 });
 
-        return CourseRetrievalMapper.toResultDTO(courseEntity);
+        return CourseRetrievalMapper.toResponse(courseEntity);
     }
 
     private UUID getTeacherId(String email) {

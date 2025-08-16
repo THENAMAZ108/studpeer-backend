@@ -1,7 +1,7 @@
 package com.studpeerbackend.feature.auth;
 
 import com.studpeerbackend.feature.auth.data.RegistrationRequest;
-import com.studpeerbackend.feature.auth.data.RegistrationResultDTO;
+import com.studpeerbackend.feature.auth.data.RegistrationResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +19,7 @@ public class RegistrationController {
     private final RegistrationService registrationService;
 
     @PostMapping("/register")
-    public ResponseEntity<RegistrationResultDTO> register(@Valid @RequestBody RegistrationRequest request) {
+    public ResponseEntity<RegistrationResponse> register(@Valid @RequestBody RegistrationRequest request) {
 
         var resultDTO = registrationService.register(request);
 
