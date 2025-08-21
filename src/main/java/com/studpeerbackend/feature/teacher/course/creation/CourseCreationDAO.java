@@ -47,31 +47,4 @@ public interface CourseCreationDAO {
             @Bind("title") String title,
             @Bind("teacherId") UUID teacherId
     );
-
-    @SqlQuery("""
-            SELECT COUNT(*) > 0
-              FROM course_participant
-             WHERE course_id = :courseId
-               AND user_id   = :userId
-            """)
-    Boolean isParticipant(
-            @Bind("courseId") UUID courseId,
-            @Bind("userId") UUID userId
-    );
-
-    @SqlUpdate("""
-            INSERT INTO course_participant (
-              course_id,
-              user_id,
-              joined_at
-            ) VALUES (
-              :courseId,
-              :userId,
-              now()
-            )
-            """)
-    void insertParticipant(
-            @Bind("courseId") UUID courseId,
-            @Bind("userId") UUID userId
-    );
 }

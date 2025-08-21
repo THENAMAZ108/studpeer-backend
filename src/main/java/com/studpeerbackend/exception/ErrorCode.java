@@ -18,6 +18,7 @@ public enum ErrorCode {
     //=== User access errors ===
     USER_NOT_FOUND(HttpStatus.NOT_FOUND, "Пользователь не найден"),
     USER_NOT_TEACHER(HttpStatus.FORBIDDEN, "Пользователь не имеет роли преподавателя"),
+    COURSE_DOES_NOT_BELONG_TO_USER(HttpStatus.FORBIDDEN, "Курс не принадлежит пользователю"),
 
     //=== invitation errors ===
     EMAIL_BELONGS_TO_TEACHER(HttpStatus.CONFLICT, "Нельзя приглашать преподавателя или ассистента курса"),

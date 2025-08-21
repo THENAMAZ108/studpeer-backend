@@ -34,33 +34,30 @@ public class InvitationService {
         var teacherId = commonDAO.findTeacherIdByEmail(teacherEmail)
                 .orElseThrow(() -> new BusinessException(ErrorCode.USER_NOT_FOUND));
 
-        ensureCourseOwnedByTeacher(courseId, teacherId);
+        ensureCourseOwnedByUser(courseId, teacherId);
         ensureInviteeIsNotTeacher(invitee);
         ensureInviteeNotAlreadyParticipant(courseId, invitee);
 
-        // 1) Проверяем, есть ли активное приглашение
         if (invitationDAO.findActiveInvitation(courseId, invitee).isPresent()) {
             throw new BusinessException(ErrorCode.INVITATION_ALREADY_EXISTS_ACTIVE);
         }
 
-        // 2) Если активного нет, но есть хоть одна запись — реактивируем
         var anyInvite = invitationDAO.findAnyInvitation(courseId, invitee);
         InvitationEntity resultEntity;
         if (anyInvite.isPresent()) {
             resultEntity = reactivate(anyInvite.get().getId());
         } else {
-            // 3) Иначе создаём новое приглашение
             resultEntity = createNew(request, teacherId);
         }
 
         return InvitationMapper.toResponse(resultEntity);
     }
 
-    private void ensureCourseOwnedByTeacher(UUID courseId, UUID teacherId) {
-        boolean owned = commonDAO.isCourseOwnedByTeacher(courseId, teacherId)
+    private void ensureCourseOwnedByUser(UUID courseId, UUID teacherId) {
+        boolean owned = commonDAO.isCourseOwnedByUser(courseId, teacherId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.COURSE_NOT_FOUND));
         if (!owned) {
-            throw new BusinessException(ErrorCode.USER_NOT_TEACHER);
+            throw new BusinessException(ErrorCode.COURSE_DOES_NOT_BELONG_TO_USER);
         }
     }
 
@@ -72,7 +69,7 @@ public class InvitationService {
 
     private void ensureInviteeNotAlreadyParticipant(UUID courseId, String email) {
         commonDAO.findUserIdByEmail(email).ifPresent(userId -> {
-            boolean enrolled = commonDAO.isUserEnrolledInCourse(courseId, userId);
+            boolean enrolled = commonDAO.isStudentEnrolledInCourse(courseId, userId);
             if (enrolled) {
                 throw new BusinessException(ErrorCode.ALREADY_ENROLLED);
             }

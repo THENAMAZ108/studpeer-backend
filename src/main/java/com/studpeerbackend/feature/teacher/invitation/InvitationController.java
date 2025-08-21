@@ -25,11 +25,4 @@ public class InvitationController {
         var result = invitationService.createInvitation(request, authentication);
         return ResponseEntity.ok().body(result);
     }
-
-//    @PutMapping("/invitation/{invitationId}/reinvite")
-//    public ResponseEntity<ReinviteResponse> accept(@PathVariable UUID invitationId,
-//                                                         @RequestBody @Valid ReinviteRequest request,
-//                                                         Authentication authentication) {
-//
-//    }
 }

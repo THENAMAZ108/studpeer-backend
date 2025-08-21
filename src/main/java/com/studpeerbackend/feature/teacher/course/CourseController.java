@@ -3,6 +3,8 @@ package com.studpeerbackend.feature.teacher.course;
 import com.studpeerbackend.feature.teacher.course.creation.CourseCreationService;
 import com.studpeerbackend.feature.teacher.course.creation.data.CourseCreationRequest;
 import com.studpeerbackend.feature.teacher.course.creation.data.CourseCreationResponse;
+import com.studpeerbackend.feature.teacher.course.participant.CourseParticipantService;
+import com.studpeerbackend.feature.teacher.course.participant.data.CourseParticipantResponseDTO;
 import com.studpeerbackend.feature.teacher.course.retrieval.CourseRetrievalService;
 import com.studpeerbackend.feature.teacher.course.retrieval.data.CourseRetrievalResponse;
 import jakarta.validation.Valid;
@@ -23,6 +25,7 @@ public class CourseController {
 //    private final CourseEditService courseEditService;
 private final CourseRetrievalService courseRetrievalService;
 //    private final CourseDeletionService courseDeletionService;
+private final CourseParticipantService participantService;
 
     @PostMapping("/course")
     public ResponseEntity<CourseCreationResponse> create(@RequestBody @Valid CourseCreationRequest request,
@@ -39,7 +42,8 @@ private final CourseRetrievalService courseRetrievalService;
 //    }
 
     @GetMapping("/course/{courseId}")
-    public ResponseEntity<CourseRetrievalResponse> get(@PathVariable UUID courseId, Authentication authentication) {
+    public ResponseEntity<CourseRetrievalResponse> get(@PathVariable UUID courseId,
+                                                       Authentication authentication) {
         var email = authentication.getName();
 
         var result = courseRetrievalService.getById(courseId, email);
@@ -58,4 +62,13 @@ private final CourseRetrievalService courseRetrievalService;
 //    public ResponseEntity<Void> delete(@PathVariable Long id) {
 //        return null;
 //    }
+
+    @GetMapping("/course/{courseId}/students")
+    public ResponseEntity<List<CourseParticipantResponseDTO>> listStudents(@PathVariable UUID courseId,
+                                                                           Authentication authentication) {
+        var email = authentication.getName();
+
+        var students = participantService.listStudents(courseId, email);
+        return ResponseEntity.ok(students);
+    }
 }
