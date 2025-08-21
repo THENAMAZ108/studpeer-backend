@@ -32,12 +32,7 @@ public class CourseCreationService {
         validateTitleUniqueForTeacher(request.getTitle(), teacherId);
 
         var courseCreationDTO = CourseCreationMapper.toCourseCreationDTO(request, teacherId);
-
         var course = courseCreationDAO.insertCourse(courseCreationDTO);
-
-        if (!courseCreationDAO.isParticipant(course.getId(), teacherId)) {
-            courseCreationDAO.insertParticipant(course.getId(), teacherId);
-        }
 
         return CourseCreationMapper.toResponse(course);
     }
