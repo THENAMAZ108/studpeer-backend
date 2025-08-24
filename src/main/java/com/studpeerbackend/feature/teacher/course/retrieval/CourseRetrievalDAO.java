@@ -27,7 +27,7 @@ public interface CourseRetrievalDAO {
             ORDER BY created_at DESC
             """)
     @RegisterBeanMapper(CourseEntity.class)
-    List<CourseEntity> listCoursesByTeacher(@Bind("teacherId") UUID teacherId);
+    List<CourseEntity> findAllByTeacherId(@Bind("teacherId") UUID teacherId);
 
     @SqlQuery("""
             SELECT
@@ -42,5 +42,5 @@ public interface CourseRetrievalDAO {
             WHERE id = :courseId AND created_by = :teacherId
             """)
     @RegisterBeanMapper(CourseEntity.class)
-    Optional<CourseEntity> getCourseById(UUID courseId, UUID teacherId);
+    Optional<CourseEntity> getByTeacherAndCourseId(UUID courseId, UUID teacherId);
 }

@@ -22,14 +22,14 @@ public class CourseRetrievalService {
     public List<CourseRetrievalResponse> getAll(String email) {
         var teacherId = getTeacherId(email);
 
-        var courseEntityList = courseRetrievalDAO.listCoursesByTeacher(teacherId);
+        var courseEntityList = courseRetrievalDAO.findAllByTeacherId(teacherId);
         return CourseRetrievalMapper.toResponse(courseEntityList);
     }
 
     public CourseRetrievalResponse getById(UUID courseId, String email) {
         var teacherId = getTeacherId(email);
 
-        var courseEntity = courseRetrievalDAO.getCourseById(courseId, teacherId)
+        var courseEntity = courseRetrievalDAO.getByTeacherAndCourseId(courseId, teacherId)
                 .orElseThrow(() -> {
                     log.warn("Course with id={} and owner={} not found", courseId, email);
                     return new BusinessException(ErrorCode.COURSE_NOT_FOUND);
