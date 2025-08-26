@@ -28,6 +28,18 @@ public class InvitationEntity {
     @ColumnName("status")
     private String status;
 
+    @ColumnName("full_name")
+    private String fullName;
+
+    @ColumnName("educational_program")
+    private String educationalProgram;
+
+    @ColumnName("course")
+    private Integer course;
+
+    @ColumnName("group_name")
+    private String groupName;
+
     @ColumnName("created_at")
     private LocalDateTime createdAt;
 

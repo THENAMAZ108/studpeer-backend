@@ -15,6 +15,12 @@ public class InvitationCreationResponse {
     private UUID invitedBy;
     private String email;
     private String status;
+
+    private String fullName;
+    private String educationalProgram;
+    private Integer course;
+    private String groupName;
+
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private LocalDateTime expiresAt;

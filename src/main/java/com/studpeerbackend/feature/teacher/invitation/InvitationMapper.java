@@ -21,22 +21,30 @@ public class InvitationMapper {
                 .courseId(req.getCourseId())
                 .invitedBy(teacherId)
                 .email(req.getEmail())
+                .fullName(req.getFullName())
+                .educationalProgram(req.getEducationalProgram())
+                .course(req.getCourse())
+                .groupName(req.getGroupName())
                 .createdAt(now)
                 .updatedAt(now)
                 .expiresAt(expiresAt)
                 .build();
     }
 
-    public InvitationCreationResponse toResponse(InvitationEntity entity) {
+    public InvitationCreationResponse toResponse(InvitationEntity ent) {
         return InvitationCreationResponse.builder()
-                .id(entity.getId())
-                .courseId(entity.getCourseId())
-                .invitedBy(entity.getInvitedBy())
-                .email(entity.getEmail())
-                .status(entity.getStatus())
-                .createdAt(entity.getCreatedAt())
-                .updatedAt(entity.getUpdatedAt())
-                .expiresAt(entity.getExpiresAt())
+                .id(ent.getId())
+                .courseId(ent.getCourseId())
+                .invitedBy(ent.getInvitedBy())
+                .email(ent.getEmail())
+                .status(ent.getStatus())
+                .fullName(ent.getFullName())
+                .educationalProgram(ent.getEducationalProgram())
+                .course(ent.getCourse())
+                .groupName(ent.getGroupName())
+                .createdAt(ent.getCreatedAt())
+                .updatedAt(ent.getUpdatedAt())
+                .expiresAt(ent.getExpiresAt())
                 .build();
     }
 }
