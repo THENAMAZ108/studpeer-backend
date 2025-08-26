@@ -13,6 +13,12 @@ public class InvitationCreationDTO {
     private UUID courseId;
     private UUID invitedBy;
     private String email;
+
+    private String fullName;
+    private String educationalProgram;
+    private Integer course;
+    private String groupName;
+
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private LocalDateTime expiresAt;

@@ -1,16 +1,11 @@
 package com.studpeerbackend.common;
 
-import com.studpeerbackend.common.data.UserIdAndEmail;
-import com.studpeerbackend.common.data.UserProfile;
 import org.jdbi.v3.spring.JdbiRepository;
-import org.jdbi.v3.sqlobject.config.RegisterBeanMapper;
 import org.jdbi.v3.sqlobject.customizer.Bind;
-import org.jdbi.v3.sqlobject.customizer.BindList;
 import org.jdbi.v3.sqlobject.statement.SqlQuery;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 import java.util.UUID;
 
 @JdbiRepository
@@ -68,16 +63,4 @@ public interface CommonDAO {
     boolean isStudentEnrolledInCourse(@Bind("courseId") UUID courseId,
                                       @Bind("userId") UUID userId);
 
-    @SqlQuery("""
-            SELECT u.email AS email,
-                   (u.first_name || ' ' || u.last_name) AS full_name
-              FROM users u
-             WHERE u.email IN (<emails>)
-            """)
-    @RegisterBeanMapper(UserProfile.class)
-    List<UserProfile> findFullNamesByEmails(@BindList("emails") Set<String> emails);
-
-    @SqlQuery("SELECT email, id FROM users WHERE email IN (<emails>)")
-    @RegisterBeanMapper(UserIdAndEmail.class)
-    List<UserIdAndEmail> findUserIdsByEmails(@BindList("emails") Set<String> emails);
 }

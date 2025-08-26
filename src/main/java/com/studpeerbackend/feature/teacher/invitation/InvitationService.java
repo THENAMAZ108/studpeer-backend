@@ -23,7 +23,6 @@ public class InvitationService {
     private final CommonDAO commonDAO;
     private final InvitationDAO invitationDAO;
 
-
     @Transactional
     public InvitationCreationResponse createInvitation(InvitationCreationRequest request,
                                                        Authentication authentication) {

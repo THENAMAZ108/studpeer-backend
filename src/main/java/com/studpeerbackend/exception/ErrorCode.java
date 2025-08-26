@@ -24,6 +24,7 @@ public enum ErrorCode {
     EMAIL_BELONGS_TO_TEACHER(HttpStatus.CONFLICT, "Нельзя приглашать преподавателя или ассистента курса"),
     ALREADY_ENROLLED(HttpStatus.CONFLICT, "Пользователь уже записан на курс"),
     INVITATION_ALREADY_EXISTS_ACTIVE(HttpStatus.CONFLICT, "Активное приглашение уже существует"),
+    INVITATION_NOT_FOUND(HttpStatus.NOT_FOUND, "Приглашение не найдено"),
 
     //=== Internal server errors ===
     INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected internal error occurred");

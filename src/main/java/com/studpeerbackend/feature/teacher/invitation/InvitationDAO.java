@@ -19,22 +19,46 @@ import java.util.UUID;
 public interface InvitationDAO {
 
     @SqlQuery("""
-            SELECT id, course_id, invited_by, email, status, created_at, updated_at, expires_at
-              FROM invitation
-             WHERE course_id = :courseId
-               AND email = :email
-               AND status = 'PENDING'
-               AND expires_at > now()
+            SELECT
+              id,
+              course_id,
+              invited_by,
+              email,
+              status,
+              full_name,
+              educational_program,
+              course,
+              group_name,
+              created_at,
+              updated_at,
+              expires_at
+            FROM invitation
+            WHERE course_id = :courseId
+              AND email = :email
+              AND status = 'PENDING'
+              AND expires_at > now()
             """)
     @RegisterBeanMapper(InvitationEntity.class)
     Optional<InvitationEntity> findActiveInvitation(@Bind("courseId") UUID courseId,
                                                     @Bind("email") String email);
 
     @SqlQuery("""
-            SELECT id, course_id, invited_by, email, status, created_at, updated_at, expires_at
-              FROM invitation
-             WHERE course_id = :courseId
-               AND email = :email
+            SELECT
+              id,
+              course_id,
+              invited_by,
+              email,
+              status,
+              full_name,
+              educational_program,
+              course,
+              group_name,
+              created_at,
+              updated_at,
+              expires_at
+            FROM invitation
+            WHERE course_id = :courseId
+              AND email = :email
             """)
     @RegisterBeanMapper(InvitationEntity.class)
     Optional<InvitationEntity> findAnyInvitation(@Bind("courseId") UUID courseId,
@@ -46,6 +70,10 @@ public interface InvitationDAO {
               invited_by,
               email,
               status,
+              full_name,
+              educational_program,
+              course,
+              group_name,
               created_at,
               updated_at,
               expires_at
@@ -54,6 +82,10 @@ public interface InvitationDAO {
               :invitedBy,
               :email,
               'PENDING',
+              :fullName,
+              :educationalProgram,
+              :course,
+              :groupName,
               :createdAt,
               :updatedAt,
               :expiresAt
@@ -74,18 +106,42 @@ public interface InvitationDAO {
                           @Bind("expiresAt") LocalDateTime expiresAt);
 
     @SqlQuery("""
-            SELECT id, course_id, invited_by, email, status, created_at, updated_at, expires_at
-              FROM invitation
-             WHERE id = :id
+            SELECT
+              id,
+              course_id,
+              invited_by,
+              email,
+              status,
+              full_name,
+              educational_program,
+              course,
+              group_name,
+              created_at,
+              updated_at,
+              expires_at
+            FROM invitation
+            WHERE id = :id
             """)
     @RegisterBeanMapper(InvitationEntity.class)
     Optional<InvitationEntity> findInvitationById(@Bind("id") UUID id);
 
     @SqlQuery("""
-            SELECT id, course_id, invited_by, email, status, created_at, updated_at, expires_at
-              FROM invitation
-             WHERE course_id = :courseId
-               AND status <> 'ACCEPTED'
+            SELECT
+              id,
+              course_id,
+              invited_by,
+              email,
+              status,
+              full_name,
+              educational_program,
+              course,
+              group_name,
+              created_at,
+              updated_at,
+              expires_at
+            FROM invitation
+            WHERE course_id = :courseId
+              AND status <> 'ACCEPTED'
             """)
     @RegisterBeanMapper(InvitationEntity.class)
     List<InvitationEntity> findInvitationsNotAcceptedByCourse(@Bind("courseId") UUID courseId);

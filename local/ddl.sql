@@ -13,9 +13,13 @@ create table public.course
 
 create table public.course_participant
 (
-    course_id uuid                        not null,
-    user_id   uuid                        not null,
-    joined_at timestamp without time zone not null,
+    course_id           uuid                        not null,
+    user_id             uuid                        not null,
+    joined_at           timestamp without time zone not null,
+    full_name           character varying(255)      not null,
+    educational_program character varying(255)      not null,
+    course              integer                     not null,
+    group_name          character varying(100),
     primary key (course_id, user_id),
     foreign key (course_id) references public.course (id)
         match simple on update no action on delete cascade,
@@ -25,14 +29,18 @@ create table public.course_participant
 
 create table public.invitation
 (
-    id         uuid primary key            not null default gen_random_uuid(),
-    course_id  uuid                        not null,
-    invited_by uuid                        not null,
-    email      character varying(255)      not null,
-    status     character varying(50)       not null default 'PENDING',
-    created_at timestamp without time zone not null,
-    updated_at timestamp without time zone not null,
-    expires_at timestamp without time zone,
+    id                  uuid primary key            not null default gen_random_uuid(),
+    course_id           uuid                        not null,
+    invited_by          uuid                        not null,
+    email               character varying(255)      not null,
+    status              character varying(50)       not null default 'PENDING',
+    created_at          timestamp without time zone not null,
+    updated_at          timestamp without time zone not null,
+    expires_at          timestamp without time zone,
+    full_name           character varying(255)      not null,
+    educational_program character varying(255)      not null,
+    course              integer                     not null,
+    group_name          character varying(100),
     foreign key (course_id) references public.course (id)
         match simple on update no action on delete cascade,
     foreign key (invited_by) references public.users (id)
