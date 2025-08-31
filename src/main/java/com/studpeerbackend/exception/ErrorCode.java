@@ -26,6 +26,12 @@ public enum ErrorCode {
     INVITATION_ALREADY_EXISTS_ACTIVE(HttpStatus.CONFLICT, "Активное приглашение уже существует"),
     INVITATION_NOT_FOUND(HttpStatus.NOT_FOUND, "Приглашение не найдено"),
 
+    //=== assignment errors ===
+    ASSIGNMENT_ALREADY_EXISTS(HttpStatus.CONFLICT, "Задание с таким названием уже существует"),
+    DEADLINE_IN_PAST(HttpStatus.BAD_REQUEST, "Дедлайн не может быть в прошлом"),
+    INVALID_REVIEW_DEADLINE(HttpStatus.BAD_REQUEST, "Крайний срок проверки должен быть позже срока загрузки"),
+    INVALID_DEADLINE(HttpStatus.BAD_REQUEST, "Не указан дедлайн для задания"),
+
     //=== Internal server errors ===
     INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected internal error occurred");
 

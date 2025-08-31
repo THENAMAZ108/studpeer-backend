@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/teacher")
+@RequestMapping("/api/teacher/course")
 @RequiredArgsConstructor
 public class CourseController {
 
@@ -27,7 +27,7 @@ private final CourseRetrievalService courseRetrievalService;
 //    private final CourseDeletionService courseDeletionService;
 private final CourseParticipantService participantService;
 
-    @PostMapping("/course")
+    @PostMapping
     public ResponseEntity<CourseCreationResponse> create(@RequestBody @Valid CourseCreationRequest request,
                                                          Authentication authentication) {
         var email = authentication.getName();
@@ -41,7 +41,7 @@ private final CourseParticipantService participantService;
 //        return null;
 //    }
 
-    @GetMapping("/course/{courseId}")
+    @GetMapping("/{courseId}")
     public ResponseEntity<CourseRetrievalResponse> get(@PathVariable UUID courseId,
                                                        Authentication authentication) {
         var email = authentication.getName();
@@ -50,7 +50,7 @@ private final CourseParticipantService participantService;
         return ResponseEntity.ok().body(result);
     }
 
-    @GetMapping("/course")
+    @GetMapping
     public ResponseEntity<List<CourseRetrievalResponse>> getAll(Authentication authentication) {
         var email = authentication.getName();
 
@@ -63,7 +63,7 @@ private final CourseParticipantService participantService;
 //        return null;
 //    }
 
-    @GetMapping("/course/{courseId}/students")
+    @GetMapping("/{courseId}/students")
     public ResponseEntity<List<CourseParticipantResponseDTO>> listStudents(@PathVariable UUID courseId,
                                                                            Authentication authentication) {
         var email = authentication.getName();
