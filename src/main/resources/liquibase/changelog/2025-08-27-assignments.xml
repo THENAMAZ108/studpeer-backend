@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+      http://www.liquibase.org/xml/ns/dbchangelog
+      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+
+    <changeSet id="2025-08-27-1-create-assignment" author="thenamaz">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="assignment"/>
+            </not>
+        </preConditions>
+
+        <createTable tableName="assignment">
+            <column name="id" type="UUID" defaultValueComputed="gen_random_uuid()">
+                <constraints primaryKey="true"
+                             primaryKeyName="assignment_pkey"
+                             nullable="false"/>
+            </column>
+            <column name="course_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="title" type="VARCHAR">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="evaluation_criteria" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP WITHOUT TIME ZONE" defaultValueComputed="now()">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP WITHOUT TIME ZONE" defaultValueComputed="now()">
+                <constraints nullable="false"/>
+            </column>
+            <column name="submission_deadline" type="TIMESTAMP WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="review_deadline" type="TIMESTAMP WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="stage" type="VARCHAR" defaultValue="SUBMISSION">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="assignment"
+                baseColumnNames="course_id"
+                referencedTableName="course"
+                referencedColumnNames="id"
+                constraintName="fk_assignment_course"
+                onDelete="CASCADE"/>
+
+        <addForeignKeyConstraint
+                baseTableName="assignment"
+                baseColumnNames="created_by"
+                referencedTableName="users"
+                referencedColumnNames="id"
+                constraintName="fk_assignment_user"
+                onDelete="SET NULL"/>
+    </changeSet>
+
+    <changeSet id="2025-08-27-2-create-assignment-submission" author="thenamaz">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="assignment_submission"/>
+            </not>
+        </preConditions>
+
+        <createTable tableName="assignment_submission">
+            <column name="assignment_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="student_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="submitted_at" type="TIMESTAMP WITHOUT TIME ZONE" defaultValueComputed="now()">
+                <constraints nullable="false"/>
+            </column>
+            <column name="file_name" type="VARCHAR">
+                <constraints nullable="false"/>
+            </column>
+            <column name="content_type" type="VARCHAR">
+                <constraints nullable="false"/>
+            </column>
+            <column name="file_data" type="BYTEA">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addPrimaryKey
+                tableName="assignment_submission"
+                columnNames="assignment_id,student_id"
+                constraintName="assignment_submission_pkey"/>
+
+        <addForeignKeyConstraint
+                baseTableName="assignment_submission"
+                baseColumnNames="assignment_id"
+                referencedTableName="assignment"
+                referencedColumnNames="id"
+                constraintName="fk_submission_assignment"
+                onDelete="CASCADE"/>
+
+        <addForeignKeyConstraint
+                baseTableName="assignment_submission"
+                baseColumnNames="student_id"
+                referencedTableName="users"
+                referencedColumnNames="id"
+                constraintName="fk_submission_user"
+                onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="2025-08-27-3-create-submission-review" author="thenamaz">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="submission_review"/>
+            </not>
+        </preConditions>
+
+        <createTable tableName="submission_review">
+            <column name="assignment_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="submission_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="reviewer_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="assigned_at" type="TIMESTAMP WITHOUT TIME ZONE" defaultValueComputed="now()">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="VARCHAR" defaultValue="PENDING">
+                <constraints nullable="false"/>
+            </column>
+            <column name="grade" type="INTEGER"/>
+            <column name="comment" type="TEXT"/>
+            <column name="reviewed_at" type="TIMESTAMP WITHOUT TIME ZONE"/>
+        </createTable>
+
+        <addPrimaryKey
+                tableName="submission_review"
+                columnNames="assignment_id,submission_id,reviewer_id"
+                constraintName="submission_review_pkey"/>
+
+        <addForeignKeyConstraint
+                baseTableName="submission_review"
+                baseColumnNames="assignment_id,submission_id"
+                referencedTableName="assignment_submission"
+                referencedColumnNames="assignment_id,student_id"
+                constraintName="fk_review_to_submission"
+                onDelete="CASCADE"/>
+
+        <addForeignKeyConstraint
+                baseTableName="submission_review"
+                baseColumnNames="reviewer_id"
+                referencedTableName="users"
+                referencedColumnNames="id"
+                constraintName="fk_review_to_reviewer"
+                onDelete="CASCADE"/>
+    </changeSet>
+
+</databaseChangeLog>
