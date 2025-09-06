@@ -86,15 +86,10 @@
             <column name="submitted_at" type="TIMESTAMP WITHOUT TIME ZONE" defaultValueComputed="now()">
                 <constraints nullable="false"/>
             </column>
-            <column name="file_name" type="VARCHAR">
-                <constraints nullable="false"/>
-            </column>
-            <column name="content_type" type="VARCHAR">
-                <constraints nullable="false"/>
-            </column>
-            <column name="file_data" type="BYTEA">
-                <constraints nullable="false"/>
-            </column>
+            <column name="link" type="VARCHAR"/>
+            <column name="file_name" type="VARCHAR"/>
+            <column name="content_type" type="VARCHAR"/>
+            <column name="file_data" type="BYTEA"/>
         </createTable>
 
         <addPrimaryKey

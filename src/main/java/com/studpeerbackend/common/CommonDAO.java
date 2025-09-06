@@ -60,7 +60,7 @@ public interface CommonDAO {
                  AND user_id = :userId
             )
             """)
-    boolean isStudentEnrolledInCourse(@Bind("courseId") UUID courseId,
+    Optional<Boolean> isStudentEnrolledInCourse(@Bind("courseId") UUID courseId,
                                       @Bind("userId") UUID userId);
 
 }

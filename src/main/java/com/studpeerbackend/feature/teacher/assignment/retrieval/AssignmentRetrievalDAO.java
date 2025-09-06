@@ -7,6 +7,7 @@ import org.jdbi.v3.sqlobject.customizer.Bind;
 import org.jdbi.v3.sqlobject.statement.SqlQuery;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @JdbiRepository
@@ -31,4 +32,27 @@ public interface AssignmentRetrievalDAO {
             """)
     @RegisterBeanMapper(AssignmentEntity.class)
     List<AssignmentEntity> findAllByCourse(@Bind("courseId") UUID courseId);
+
+    @SqlQuery("""
+            SELECT
+              id,
+              course_id,
+              title,
+              description,
+              evaluation_criteria,
+              created_by,
+              created_at,
+              updated_at,
+              submission_deadline,
+              review_deadline,
+              stage
+            FROM assignment
+            WHERE course_id = :courseId
+              AND id        = :assignmentId
+            """)
+    @RegisterBeanMapper(AssignmentEntity.class)
+    Optional<AssignmentEntity> getByCourseAndAssignment(
+            @Bind("courseId") UUID courseId,
+            @Bind("assignmentId") UUID assignmentId
+    );
 }

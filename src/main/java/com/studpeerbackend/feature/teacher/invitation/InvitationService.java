@@ -68,7 +68,8 @@ public class InvitationService {
 
     private void ensureInviteeNotAlreadyParticipant(UUID courseId, String email) {
         commonDAO.findUserIdByEmail(email).ifPresent(userId -> {
-            boolean enrolled = commonDAO.isStudentEnrolledInCourse(courseId, userId);
+            var enrolled = commonDAO.isStudentEnrolledInCourse(courseId, userId)
+                    .orElseThrow(() -> new BusinessException(ErrorCode.COURSE_NOT_FOUND));
             if (enrolled) {
                 throw new BusinessException(ErrorCode.ALREADY_ENROLLED);
             }
