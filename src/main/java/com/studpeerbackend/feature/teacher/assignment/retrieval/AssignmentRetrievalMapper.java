@@ -1,4 +1,4 @@
-package com.studpeerbackend.feature.teacher.course.retrieval;
+package com.studpeerbackend.feature.teacher.assignment.retrieval;
 
 import com.studpeerbackend.db.entity.AssignmentEntity;
 import com.studpeerbackend.feature.teacher.assignment.retrieval.data.AssignmentRetrievalResponse;
