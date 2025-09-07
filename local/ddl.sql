@@ -1,3 +1,38 @@
+create table public.assignment
+(
+    id                  uuid primary key            not null default gen_random_uuid(),
+    course_id           uuid                        not null,
+    title               character varying           not null,
+    description         text                        not null,
+    evaluation_criteria text                        not null,
+    created_by          uuid                        not null,
+    created_at          timestamp without time zone not null default now(),
+    updated_at          timestamp without time zone not null default now(),
+    submission_deadline timestamp without time zone not null,
+    review_deadline     timestamp without time zone not null,
+    stage               character varying           not null default 'SUBMISSION',
+    foreign key (course_id) references public.course (id)
+        match simple on update no action on delete cascade,
+    foreign key (created_by) references public.users (id)
+        match simple on update no action on delete set null
+);
+
+create table public.assignment_submission
+(
+    assignment_id uuid                        not null,
+    student_id    uuid                        not null,
+    submitted_at  timestamp without time zone not null default now(),
+    link          character varying,
+    file_name     character varying,
+    content_type  character varying,
+    file_data     bytea,
+    primary key (assignment_id, student_id),
+    foreign key (assignment_id) references public.assignment (id)
+        match simple on update no action on delete cascade,
+    foreign key (student_id) references public.users (id)
+        match simple on update no action on delete cascade
+);
+
 create table public.course
 (
     id          uuid primary key            not null default gen_random_uuid(),
@@ -64,6 +99,23 @@ create table public.student_profile
     stream     character varying(100),
     group_name character varying(100),
     foreign key (user_id) references public.users (id)
+        match simple on update no action on delete cascade
+);
+
+create table public.submission_review
+(
+    assignment_id uuid                        not null,
+    submission_id uuid                        not null,
+    reviewer_id   uuid                        not null,
+    assigned_at   timestamp without time zone not null default now(),
+    status        character varying           not null default 'PENDING',
+    grade         integer,
+    comment       text,
+    reviewed_at   timestamp without time zone,
+    primary key (assignment_id, submission_id, reviewer_id),
+    foreign key (reviewer_id) references public.users (id)
+        match simple on update no action on delete cascade,
+    foreign key (assignment_id, submission_id) references public.assignment_submission (assignment_id, student_id)
         match simple on update no action on delete cascade
 );
 

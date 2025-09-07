@@ -4,7 +4,6 @@ import com.studpeerbackend.common.CommonDAO;
 import com.studpeerbackend.exception.BusinessException;
 import com.studpeerbackend.exception.ErrorCode;
 import com.studpeerbackend.feature.teacher.assignment.retrieval.data.AssignmentRetrievalResponse;
-import com.studpeerbackend.feature.teacher.course.retrieval.AssignmentRetrievalMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

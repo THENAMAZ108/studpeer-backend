@@ -32,6 +32,18 @@ public enum ErrorCode {
     INVALID_REVIEW_DEADLINE(HttpStatus.BAD_REQUEST, "Крайний срок проверки должен быть позже срока загрузки"),
     INVALID_DEADLINE(HttpStatus.BAD_REQUEST, "Не указан дедлайн для задания"),
 
+    //=== submission errors ===
+    FILE_AND_LINK_BOTH_MISSING(HttpStatus.BAD_REQUEST, "Необходимо передать либо файл, либо ссылку"),
+    FILE_AND_LINK_BOTH_PROVIDED(HttpStatus.BAD_REQUEST, "Нельзя одновременно отправлять и файл, и ссылку"),
+    ASSIGNMENT_NOT_FOUND(HttpStatus.NOT_FOUND, "Задание не найдено"),
+    ASSIGNMENT_NOT_IN_SUBMISSION_STAGE(HttpStatus.BAD_REQUEST, "Нельзя сдавать работу – этап загрузки завершён или ещё не начат"),
+    SUBMISSION_DEADLINE_PASSED(HttpStatus.BAD_REQUEST, "Крайний срок загрузки уже прошёл"),
+    STUDENT_NOT_ENROLLED(HttpStatus.FORBIDDEN, "Студент не записан на этот курс"),
+    FILE_PROCESSING_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "Ошибка обработки файла"),
+    SUBMISSION_NOT_FOUND(HttpStatus.NOT_FOUND, "Сдача задания не найдена"),
+    FILE_NOT_PROVIDED(HttpStatus.BAD_REQUEST, "В сдаче нет прикрепленного файла"),
+    LINK_NOT_PROVIDED(HttpStatus.BAD_REQUEST, "В сдаче нет прикрепленной ссылки"),
+
     //=== Internal server errors ===
     INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected internal error occurred");
 
