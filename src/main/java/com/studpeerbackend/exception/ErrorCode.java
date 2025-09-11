@@ -44,6 +44,13 @@ public enum ErrorCode {
     FILE_NOT_PROVIDED(HttpStatus.BAD_REQUEST, "В сдаче нет прикрепленного файла"),
     LINK_NOT_PROVIDED(HttpStatus.BAD_REQUEST, "В сдаче нет прикрепленной ссылки"),
 
+    //=== review errors ===
+    ASSIGNMENT_NOT_IN_REVIEW_STAGE(HttpStatus.BAD_REQUEST, "Нельзя оставлять ревью — этап проверки не начат или уже завершён"),
+    REVIEW_DEADLINE_PASSED(HttpStatus.BAD_REQUEST, "Крайний срок проверки заданий уже прошёл"),
+    REVIEW_NOT_ASSIGNED(HttpStatus.FORBIDDEN, "Эта работа не назначена вам для проверки"),
+    INVALID_REVIEW_INPUT(HttpStatus.BAD_REQUEST, "Оценка и комментарий обязательны"),
+    REVIEW_NOT_FOUND(HttpStatus.NOT_FOUND, "Ревью не найдено"),
+
     //=== Internal server errors ===
     INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected internal error occurred");
 
