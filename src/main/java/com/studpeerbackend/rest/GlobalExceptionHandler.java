@@ -1,7 +1,9 @@
 package com.studpeerbackend.rest;
 
+import com.studpeerbackend.exception.BulkValidationException;
 import com.studpeerbackend.exception.BusinessException;
 import com.studpeerbackend.exception.ErrorCode;
+import com.studpeerbackend.feature.teacher.invitation.data.BulkErrorResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -30,6 +32,25 @@ public class GlobalExceptionHandler {
                 req.getRequestURI()
         );
         return ResponseEntity.status(ec.getStatus()).body(body);
+    }
+
+    @ExceptionHandler(BulkValidationException.class)
+    public ResponseEntity<BulkErrorResponse> handleBulkValidation(
+            BulkValidationException ex,
+            HttpServletRequest req
+    ) {
+        log.warn(
+                "BulkValidation failed: message={}, path={}",
+                ex.getMessage(), req.getRequestURI()
+        );
+
+        BulkErrorResponse body = new BulkErrorResponse(
+                "BULK_VALIDATION_FAILED",
+                ex.getErrors()
+        );
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(body);
     }
 
     @ExceptionHandler(Exception.class)

@@ -63,6 +63,7 @@ dependencies {
     // нужно добавить стартер для логирования
 
     implementation "com.fasterxml.uuid:java-uuid-generator:${uuidGeneratorVersion}"
+    implementation "org.apache.commons:commons-csv:1.10.0"
 
     implementation "com.zaxxer:HikariCP"
     implementation "org.jdbi:jdbi3-spring:${jdbi3Version}"
