@@ -17,4 +17,7 @@ public class AssignmentRetrievalResponse {
     private LocalDateTime submissionDeadline;
     private LocalDateTime reviewDeadline;
     private String stage;
+    private Integer reviewsPerStudent;
+    private Integer scoreMin;
+    private Integer scoreMax;
 }

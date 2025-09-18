@@ -19,6 +19,9 @@ public class AssignmentRetrievalMapper {
                 .submissionDeadline(e.getSubmissionDeadline())
                 .reviewDeadline(e.getReviewDeadline())
                 .stage(e.getStage())
+                .reviewsPerStudent(e.getReviewsPerStudent())
+                .scoreMin(e.getScoreMin())
+                .scoreMax(e.getScoreMax())
                 .build();
     }
 

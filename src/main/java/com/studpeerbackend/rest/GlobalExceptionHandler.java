@@ -28,7 +28,7 @@ public class GlobalExceptionHandler {
                 Instant.now(),
                 ec.getStatus().value(),
                 ec.getCode(),
-                ec.getMessage(),
+                ex.getMessage(),
                 req.getRequestURI()
         );
         return ResponseEntity.status(ec.getStatus()).body(body);

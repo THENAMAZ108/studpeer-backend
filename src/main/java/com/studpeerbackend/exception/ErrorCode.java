@@ -51,6 +51,10 @@ public enum ErrorCode {
     INVALID_REVIEW_INPUT(HttpStatus.BAD_REQUEST, "Оценка и комментарий обязательны"),
     REVIEW_NOT_FOUND(HttpStatus.NOT_FOUND, "Ревью не найдено"),
 
+
+    //=== Invalid request ===
+    INVALID_REQUEST(HttpStatus.BAD_REQUEST, "Неверный запрос: "),
+
     //=== Internal server errors ===
     INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected internal error occurred");
 

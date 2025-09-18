@@ -9,3 +9,5 @@ databaseChangeLog:
       file: classpath:liquibase/changelog/2025-08-24-student-info-for-teacher.xml
   - include:
       file: classpath:liquibase/changelog/2025-08-27-assignments.xml
+  - include:
+      file: classpath:liquibase/changelog/2025-09-14-assignments-settings.xml

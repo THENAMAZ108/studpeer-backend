@@ -45,4 +45,13 @@ public class AssignmentEntity {
 
     @ColumnName("stage")
     private String stage;
+
+    @ColumnName("reviews_per_student")
+    private Integer reviewsPerStudent;
+
+    @ColumnName("score_min")
+    private Integer scoreMin;
+
+    @ColumnName("score_max")
+    private Integer scoreMax;
 }

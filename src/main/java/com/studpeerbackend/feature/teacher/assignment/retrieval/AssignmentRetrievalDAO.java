@@ -25,7 +25,10 @@ public interface AssignmentRetrievalDAO {
               updated_at,
               submission_deadline,
               review_deadline,
-              stage
+              stage,
+              reviews_per_student,
+              score_min,
+              score_max
             FROM assignment
             WHERE course_id = :courseId
             ORDER BY created_at DESC
@@ -45,7 +48,10 @@ public interface AssignmentRetrievalDAO {
               updated_at,
               submission_deadline,
               review_deadline,
-              stage
+              stage,
+              reviews_per_student,
+              score_min,
+              score_max
             FROM assignment
             WHERE course_id = :courseId
               AND id        = :assignmentId
