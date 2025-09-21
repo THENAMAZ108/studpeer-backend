@@ -11,19 +11,19 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/student")
+@RequestMapping("/api/student/invitation")
 @RequiredArgsConstructor
 public class StudentInvitationController {
 
     private final StudentInvitationService service;
 
-    @GetMapping("/invitation")
+    @GetMapping
     public ResponseEntity<List<StudentInvitationResponse>> listInvitations(Authentication authentication) {
         String email = authentication.getName();
         return ResponseEntity.ok(service.getPendingInvitations(email));
     }
 
-    @PostMapping("/invitation/{invitationId}/response")
+    @PostMapping("/{invitationId}/response")
     public ResponseEntity<Void> responseInvitation(@PathVariable UUID invitationId,
                                                    @RequestBody InvitationResponseRequest request,
                                                    Authentication authentication) {

@@ -1,4 +1,4 @@
-package com.studpeerbackend.feature.teacher.course.retrieval;
+package com.studpeerbackend.feature.teacher.assignment.retrieval;
 
 import com.studpeerbackend.db.entity.AssignmentEntity;
 import com.studpeerbackend.feature.teacher.assignment.retrieval.data.AssignmentRetrievalResponse;
@@ -19,6 +19,9 @@ public class AssignmentRetrievalMapper {
                 .submissionDeadline(e.getSubmissionDeadline())
                 .reviewDeadline(e.getReviewDeadline())
                 .stage(e.getStage())
+                .reviewsPerStudent(e.getReviewsPerStudent())
+                .scoreMin(e.getScoreMin())
+                .scoreMax(e.getScoreMax())
                 .build();
     }
 

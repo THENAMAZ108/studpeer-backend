@@ -24,32 +24,38 @@ public class InvitationService {
     private final InvitationDAO invitationDAO;
 
     @Transactional
-    public InvitationCreationResponse createInvitation(InvitationCreationRequest request,
-                                                       Authentication authentication) {
-        var courseId = request.getCourseId();
-        var invitee = request.getEmail();
-        var teacherEmail = authentication.getName();
-
-        var teacherId = commonDAO.findTeacherIdByEmail(teacherEmail)
-                .orElseThrow(() -> new BusinessException(ErrorCode.USER_NOT_FOUND));
-
+    public InvitationEntity createInvitationInternal(
+            UUID courseId,
+            InvitationCreationRequest req,
+            UUID teacherId
+    ) {
         ensureCourseOwnedByUser(courseId, teacherId);
-        ensureInviteeIsNotTeacher(invitee);
-        ensureInviteeNotAlreadyParticipant(courseId, invitee);
+        ensureInviteeIsNotTeacher(req.getEmail());
+        ensureInviteeNotAlreadyParticipant(courseId, req.getEmail());
+        invitationDAO.findActiveInvitation(courseId, req.getEmail())
+                .ifPresent(i -> {
+                    throw new BusinessException(ErrorCode.INVITATION_ALREADY_EXISTS_ACTIVE);
+                });
 
-        if (invitationDAO.findActiveInvitation(courseId, invitee).isPresent()) {
-            throw new BusinessException(ErrorCode.INVITATION_ALREADY_EXISTS_ACTIVE);
-        }
+        var any = invitationDAO.findAnyInvitation(courseId, req.getEmail());
+        return any
+                .map(inv -> reactivate(inv.getId()))
+                .orElseGet(() -> createNew(req, teacherId));
+    }
 
-        var anyInvite = invitationDAO.findAnyInvitation(courseId, invitee);
-        InvitationEntity resultEntity;
-        if (anyInvite.isPresent()) {
-            resultEntity = reactivate(anyInvite.get().getId());
-        } else {
-            resultEntity = createNew(request, teacherId);
-        }
-
-        return InvitationMapper.toResponse(resultEntity);
+    @Transactional
+    public InvitationCreationResponse createInvitation(
+            InvitationCreationRequest request,
+            Authentication authentication
+    ) {
+        UUID teacherId = commonDAO.findTeacherIdByEmail(authentication.getName())
+                .orElseThrow(() -> new BusinessException(ErrorCode.USER_NOT_FOUND));
+        InvitationEntity entity = createInvitationInternal(
+                request.getCourseId(),
+                request,
+                teacherId
+        );
+        return InvitationMapper.toResponse(entity);
     }
 
     private void ensureCourseOwnedByUser(UUID courseId, UUID teacherId) {
@@ -61,34 +67,39 @@ public class InvitationService {
     }
 
     private void ensureInviteeIsNotTeacher(String email) {
-        commonDAO.findTeacherIdByEmail(email).ifPresent(t -> {
-            throw new BusinessException(ErrorCode.EMAIL_BELONGS_TO_TEACHER);
-        });
+        commonDAO.findTeacherIdByEmail(email)
+                .ifPresent(i -> {
+                    throw new BusinessException(ErrorCode.EMAIL_BELONGS_TO_TEACHER);
+                });
     }
 
     private void ensureInviteeNotAlreadyParticipant(UUID courseId, String email) {
         commonDAO.findUserIdByEmail(email).ifPresent(userId -> {
-            boolean enrolled = commonDAO.isStudentEnrolledInCourse(courseId, userId);
+            boolean enrolled = commonDAO.isStudentEnrolledInCourse(courseId, userId)
+                    .orElseThrow(() -> new BusinessException(ErrorCode.COURSE_NOT_FOUND));
             if (enrolled) {
                 throw new BusinessException(ErrorCode.ALREADY_ENROLLED);
             }
         });
     }
 
-    private InvitationEntity createNew(InvitationCreationRequest req, UUID teacherId) {
-        var now = LocalDateTime.now();
-        var dto = InvitationMapper.toCreationDTO(req, teacherId, now, now.plusDays(INVITE_TTL_DAYS));
-
-        var id = invitationDAO.insertInvitation(dto);
+    private InvitationEntity createNew(
+            InvitationCreationRequest req,
+            UUID teacherId
+    ) {
+        LocalDateTime now = LocalDateTime.now();
+        var dto = InvitationMapper.toCreationDTO(
+                req, teacherId, now, now.plusDays(INVITE_TTL_DAYS)
+        );
+        UUID id = invitationDAO.insertInvitation(dto);
         return invitationDAO.findInvitationById(id)
                 .orElseThrow(() -> new RuntimeException("Error creating invitation"));
     }
 
     private InvitationEntity reactivate(UUID invitationId) {
-        var now = LocalDateTime.now();
-        var newExpiry = now.plusDays(INVITE_TTL_DAYS);
-
-        invitationDAO.updateInvitation(invitationId, now, newExpiry);
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime expires = now.plusDays(INVITE_TTL_DAYS);
+        invitationDAO.updateInvitation(invitationId, now, expires);
         return invitationDAO.findInvitationById(invitationId)
                 .orElseThrow(() -> new RuntimeException("Error reactivating invitation"));
     }
