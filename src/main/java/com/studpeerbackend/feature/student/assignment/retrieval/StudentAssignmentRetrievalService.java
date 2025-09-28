@@ -21,22 +21,39 @@ public class StudentAssignmentRetrievalService {
     private final CommonDAO commonDAO;
     private final AssignmentRetrievalDAO retrievalDAO;
 
-    public List<AssignmentRetrievalResponse> getAllByCourse(UUID courseId, String teacherEmail) {
-        UUID teacherId = commonDAO.findUserIdByEmail(teacherEmail)
+    public List<AssignmentRetrievalResponse> getAllByCourse(UUID courseId, String studentEmail) {
+        UUID studentId = commonDAO.findUserIdByEmail(studentEmail)
                 .orElseThrow(() -> {
-                    log.warn("User with email={} not found", teacherEmail);
+                    log.warn("User with email={} not found", studentEmail);
                     return new BusinessException(ErrorCode.USER_NOT_FOUND);
                 });
-        ensureStudentEnrolledInCourse(courseId, teacherId);
+        ensureStudentEnrolledInCourse(courseId, studentId);
 
         var entities = retrievalDAO.findAllByCourse(courseId);
         return AssignmentRetrievalMapper.toResponseList(entities);
     }
 
-    private void ensureStudentEnrolledInCourse(UUID courseId, UUID teacherId) {
-        boolean owned = commonDAO.isStudentEnrolledInCourse(courseId, teacherId)
+    public AssignmentRetrievalResponse getById(UUID courseId, UUID assignmentId, String studentEmail) {
+        UUID studentId = commonDAO.findUserIdByEmail(studentEmail)
+                .orElseThrow(() -> {
+                    log.warn("User with email={} not found", studentEmail);
+                    return new BusinessException(ErrorCode.USER_NOT_FOUND);
+                });
+        ensureStudentEnrolledInCourse(courseId, studentId);
+
+        var opt = retrievalDAO.getByCourseAndAssignment(courseId, assignmentId);
+        var entity = opt.orElseThrow(() -> {
+            log.warn("Assignment not found for student view: courseId={}, assignmentId={}", courseId, assignmentId);
+            return new BusinessException(ErrorCode.ASSIGNMENT_NOT_FOUND);
+        });
+
+        return AssignmentRetrievalMapper.toResponse(entity);
+    }
+
+    private void ensureStudentEnrolledInCourse(UUID courseId, UUID studentId) {
+        boolean enrolled = commonDAO.isStudentEnrolledInCourse(courseId, studentId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.COURSE_NOT_FOUND));
-        if (!owned) {
+        if (!enrolled) {
             throw new BusinessException(ErrorCode.COURSE_DOES_NOT_BELONG_TO_USER);
         }
     }

@@ -1,10 +1,10 @@
-package com.studpeerbackend.feature.scheduler;
+package com.studpeerbackend.feature.scheduler.invitation;
 
 import org.jdbi.v3.spring.JdbiRepository;
 import org.jdbi.v3.sqlobject.statement.SqlUpdate;
 
 @JdbiRepository
-public interface SchedulerDAO {
+public interface InvitationSchedulerDAO {
 
     @SqlUpdate("""
             UPDATE invitation

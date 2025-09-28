@@ -28,4 +28,15 @@ public class StudentAssignmentController {
         var list = retrievalService.getAllByCourse(courseId, email);
         return ResponseEntity.ok(list);
     }
+
+    @GetMapping("/{assignmentId}")
+    public ResponseEntity<AssignmentRetrievalResponse> getById(
+            @PathVariable UUID courseId,
+            @PathVariable UUID assignmentId,
+            Authentication auth
+    ) {
+        String email = auth.getName();
+        var res = retrievalService.getById(courseId, assignmentId, email);
+        return ResponseEntity.ok(res);
+    }
 }

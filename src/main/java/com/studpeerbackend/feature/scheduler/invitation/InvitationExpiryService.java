@@ -1,6 +1,5 @@
 package com.studpeerbackend.feature.scheduler.invitation;
 
-import com.studpeerbackend.feature.scheduler.SchedulerDAO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -11,7 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Slf4j
 public class InvitationExpiryService {
 
-    private final SchedulerDAO schedulerDAO;
+    private final InvitationSchedulerDAO schedulerDAO;
 
     @Transactional
     public void expireNow() {
