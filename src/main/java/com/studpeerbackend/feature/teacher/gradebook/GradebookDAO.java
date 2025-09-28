@@ -21,7 +21,7 @@ public interface GradebookDAO {
               a.title AS title
             FROM assignment a
             WHERE a.course_id = :courseId
-              AND a.stage = 'RESULTS'
+              AND a.stage = 'RESULT_OVERVIEW'
             ORDER BY a.created_at
             """)
     @RegisterBeanMapper(AssignmentBrief.class)
@@ -32,7 +32,9 @@ public interface GradebookDAO {
               cp.user_id AS studentId,
               cp.full_name AS fullName,
               u.email AS email,
-              cp.group_name AS groupName
+              cp.group_name AS groupName,
+              cp.educational_program AS educationalProgram,
+              cp.course AS course
             FROM course_participant cp
               JOIN users u ON u.id = cp.user_id
             WHERE cp.course_id = :courseId
@@ -46,7 +48,6 @@ public interface GradebookDAO {
               s.assignment_id AS assignmentId,
               s.student_id AS studentId,
               s.submitted_at AS submittedAt,
-              CASE WHEN s.submitted_at <= a.submission_deadline THEN 'SUBMITTED' ELSE 'LATE' END AS submissionStatus,
               avg_sr.avg_score AS avgScore,
               COALESCE(avg_sr.reviews_count, 0) AS reviewsCount
             FROM assignment_submission s

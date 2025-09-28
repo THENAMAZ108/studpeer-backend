@@ -30,10 +30,7 @@ public class AssignmentCreationMapper {
                 .courseId(courseId)
                 .title(request.getTitle())
                 .description(request.getDescription())
-                .evaluationCriteria(request.getEvaluationCriteria())
                 .createdBy(teacherId)
-                .submissionDeadline(request.getSubmissionDeadline())
-                .reviewDeadline(request.getReviewDeadline())
                 .build();
     }
 }

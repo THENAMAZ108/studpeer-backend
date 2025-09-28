@@ -10,4 +10,6 @@ public class CourseParticipant {
     private String fullName;
     private String email;
     private String groupName;
+    private String educationalProgram;
+    private Integer course;
 }

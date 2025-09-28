@@ -20,23 +20,17 @@ public interface AssignmentCreationDAO {
               course_id,
               title,
               description,
-              evaluation_criteria,
               created_by,
               created_at,
               updated_at,
-              submission_deadline,
-              review_deadline,
               stage
             ) VALUES (
               :courseId,
               :title,
               :description,
-              :evaluationCriteria,
               :createdBy,
               now(),
               now(),
-              :submissionDeadline,
-              :reviewDeadline,
               'SUBMISSION'
             )
             RETURNING *

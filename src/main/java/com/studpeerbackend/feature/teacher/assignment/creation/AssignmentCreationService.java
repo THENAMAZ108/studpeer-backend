@@ -34,7 +34,7 @@ public class AssignmentCreationService {
                 });
         ensureCourseOwnedByUser(courseId, teacherId);
         validateTitleUniqueForCourse(request.getTitle(), courseId);
-        validateDeadlines(request.getSubmissionDeadline(), request.getReviewDeadline());
+//        validateDeadlines(request.getSubmissionDeadline(), request.getReviewDeadline()); todo: убрать в настройку задания
 
         var creationDto = AssignmentCreationMapper.toCreationDto(request, teacherId, courseId);
         var assignmentEntity = assignmentCreationDAO.insertAssignment(creationDto);

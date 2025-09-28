@@ -15,6 +15,8 @@ public class GradebookRowDto {
     private String fullName;
     private String email;
     private String group;
+    private String educationalProgram;
+    private Integer course;
     private int completedAssignmentsCount;
     private int missingAssignmentsCount;
     private Double finalScoreRaw;

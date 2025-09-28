@@ -60,7 +60,6 @@ public class GradebookService {
             assignmentAverages = temp;
         }
 
-
         List<GradebookRowDto> rows = new ArrayList<>();
         int submittedCount = 0;
         for (var p : participants) {
@@ -71,18 +70,19 @@ public class GradebookService {
                 SubmissionAggregate sub = Optional.ofNullable(submissionMap.get(studentId))
                         .map(m -> m.get(aid)).orElse(null);
                 if (sub == null) {
-                    scores.put(aid, new AssignmentScoreDto(null, 0, "NOT_SUBMITTED", null));
+                    scores.put(aid, new AssignmentScoreDto(null, 0, null));
                 } else {
                     Double score = sub.getAvgScore() == null ? null : sub.getAvgScore().setScale(2, RoundingMode.HALF_UP).doubleValue();
-                    if (score != null) completed++;
-                    scores.put(aid, new AssignmentScoreDto(score, sub.getReviewsCount(), sub.getSubmissionStatus(), sub.getSubmittedAt()));
+                    if (sub.getSubmittedAt() != null) completed++;
+                    scores.put(aid, new AssignmentScoreDto(score, sub.getReviewsCount(), sub.getSubmittedAt()));
                 }
             }
             if (completed > 0) submittedCount++;
             int total = assignmentIds.size();
             int missing = total - completed;
             Double finalRaw = computeFinalRaw(scores);
-            rows.add(new GradebookRowDto(studentId, p.getFullName(), p.getEmail(), p.getGroupName(), completed, missing, finalRaw, scores));
+            rows.add(new GradebookRowDto(studentId, p.getFullName(), p.getEmail(), p.getGroupName(),
+                    p.getEducationalProgram(), p.getCourse(), completed, missing, finalRaw, scores));
         }
 
         Double overallAverage = computeOverallAverage(rows);
@@ -119,6 +119,8 @@ public class GradebookService {
                 new ColumnDto("fullName", "fullName", "string"),
                 new ColumnDto("email", "email", "string"),
                 new ColumnDto("group", "group", "string"),
+                new ColumnDto("educationalProgram", "educationalProgram", "string"),
+                new ColumnDto("course", "course", "number"),
                 new ColumnDto("completedAssignmentsCount", "completedAssignmentsCount", "number"),
                 new ColumnDto("missingAssignmentsCount", "missingAssignmentsCount", "number"),
                 new ColumnDto("finalScoreRaw", "finalScoreRaw", "number")
@@ -130,6 +132,4 @@ public class GradebookService {
         all.addAll(assignmentCols);
         return all;
     }
-
 }
-

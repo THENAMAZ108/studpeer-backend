@@ -12,6 +12,5 @@ import java.time.LocalDateTime;
 public class AssignmentScoreDto {
     private Double score;
     private int reviewsCount;
-    private String submissionStatus;
     private LocalDateTime submissionAt;
 }
