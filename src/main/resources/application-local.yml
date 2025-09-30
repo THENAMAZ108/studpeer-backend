@@ -19,6 +19,11 @@ spring:
           default:
             logger-level: full
 
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+
 server:
   servlet:
     encoding:

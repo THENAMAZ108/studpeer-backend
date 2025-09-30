@@ -7,6 +7,7 @@ import com.studpeerbackend.exception.ErrorCode;
 import com.studpeerbackend.feature.student.submission.data.AssignmentSubmissionDTO;
 import com.studpeerbackend.feature.student.submission.data.SubmissionFileRetrievalResponse;
 import com.studpeerbackend.feature.student.submission.data.SubmissionLinkRetrievalResponse;
+import com.studpeerbackend.feature.student.submission.data.SubmissionMetaResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataAccessException;
@@ -112,6 +113,36 @@ public class StudentSubmissionService {
             log.error("Error upserting submission", ex);
             throw new BusinessException(ErrorCode.FILE_PROCESSING_ERROR);
         }
+    }
+
+    @Transactional(readOnly = true)
+    public SubmissionMetaResponse getSubmissionMeta(UUID courseId, UUID assignmentId, String studentEmail) {
+        UUID studentId = commonDAO.findStudentIdByEmail(studentEmail)
+                .orElseThrow(() -> new BusinessException(ErrorCode.USER_NOT_FOUND));
+
+        // Убедимся, что задание существует
+        submissionDAO.getAssignmentByCourseAndAssignment(courseId, assignmentId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.ASSIGNMENT_NOT_FOUND));
+
+        boolean enrolled = commonDAO.isStudentEnrolledInCourse(courseId, studentId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.COURSE_NOT_FOUND));
+        if (!enrolled) {
+            throw new BusinessException(ErrorCode.STUDENT_NOT_ENROLLED);
+        }
+
+        var opt = submissionDAO.findByAssignmentAndStudent(assignmentId, studentId);
+        if (opt.isEmpty()) {
+            // нет записи сдачи
+            return new SubmissionMetaResponse(false, null, null, null);
+        }
+
+        var sub = opt.get();
+        boolean hasFile = sub.getFileData() != null && sub.getFileName() != null;
+        String fileName = sub.getFileName();
+        String contentType = sub.getContentType();
+        String link = sub.getLink();
+
+        return new SubmissionMetaResponse(hasFile, fileName, contentType, link);
     }
 
     private UUID resolveStudentId(String email) {

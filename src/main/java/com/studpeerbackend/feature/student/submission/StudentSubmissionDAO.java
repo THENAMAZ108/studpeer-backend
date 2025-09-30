@@ -52,12 +52,13 @@ public interface StudentSubmissionDAO {
             ON CONFLICT (assignment_id, student_id)
             DO UPDATE SET
               submitted_at = now(),
-              link         = COALESCE(EXCLUDED.link, assignment_submission.link),
-              file_name    = COALESCE(EXCLUDED.file_name, assignment_submission.file_name),
-              content_type = COALESCE(EXCLUDED.content_type, assignment_submission.content_type),
-              file_data    = COALESCE(EXCLUDED.file_data, assignment_submission.file_data)
+              link         = EXCLUDED.link,
+              file_name    = EXCLUDED.file_name,
+              content_type = EXCLUDED.content_type,
+              file_data    = EXCLUDED.file_data
             """)
     void upsertSubmission(@BindBean AssignmentSubmissionDTO dto);
+
 
     @SqlQuery("""
             SELECT

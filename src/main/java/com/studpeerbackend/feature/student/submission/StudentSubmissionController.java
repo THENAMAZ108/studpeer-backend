@@ -1,6 +1,7 @@
 package com.studpeerbackend.feature.student.submission;
 
 import com.studpeerbackend.feature.student.submission.data.SubmissionLinkRetrievalResponse;
+import com.studpeerbackend.feature.student.submission.data.SubmissionMetaResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -44,6 +45,16 @@ public class StudentSubmissionController {
                         "attachment; filename=\"" + fileResp.getFileName() + "\"")
                 .contentType(MediaType.parseMediaType(fileResp.getContentType()))
                 .body(resource);
+    }
+
+    @GetMapping("/submission/meta")
+    public ResponseEntity<SubmissionMetaResponse> submissionMeta(
+            @PathVariable UUID courseId,
+            @PathVariable UUID assignmentId,
+            Authentication auth
+    ) {
+        var meta = service.getSubmissionMeta(courseId, assignmentId, auth.getName());
+        return ResponseEntity.ok(meta);
     }
 
     @PostMapping(

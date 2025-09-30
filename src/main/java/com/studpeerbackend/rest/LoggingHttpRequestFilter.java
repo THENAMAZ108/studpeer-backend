@@ -23,7 +23,7 @@ import java.io.UnsupportedEncodingException;
 @Component
 public class LoggingHttpRequestFilter extends OncePerRequestFilter {
 
-    private static final int MAX_PAYLOAD_SIZE = 5120;
+    private static final int MAX_PAYLOAD_SIZE = 100;
     private static final String UNKNOWN = "[unknown]";
 
     private final AntPathMatcher matcher = new AntPathMatcher();
