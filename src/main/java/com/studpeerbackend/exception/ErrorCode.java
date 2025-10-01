@@ -31,11 +31,13 @@ public enum ErrorCode {
     DEADLINE_IN_PAST(HttpStatus.BAD_REQUEST, "Дедлайн не может быть в прошлом"),
     INVALID_REVIEW_DEADLINE(HttpStatus.BAD_REQUEST, "Крайний срок проверки должен быть позже срока загрузки"),
     INVALID_DEADLINE(HttpStatus.BAD_REQUEST, "Не указан дедлайн для задания"),
+    ASSIGNMENT_NOT_FOUND(HttpStatus.NOT_FOUND, "Задание не найдено"),
+    INVALID_STAGE_FOR_SUBMISSION_DEADLINE(HttpStatus.BAD_REQUEST, "Дедлайн загрузки можно менять только в этапе SUBMISSION"),
+    INVALID_STAGE_FOR_REVIEW_DEADLINE(HttpStatus.BAD_REQUEST, "Дедлайн проверки можно менять только в этапе REVIEW"),
 
     //=== submission errors ===
     FILE_AND_LINK_BOTH_MISSING(HttpStatus.BAD_REQUEST, "Необходимо передать либо файл, либо ссылку"),
     FILE_AND_LINK_BOTH_PROVIDED(HttpStatus.BAD_REQUEST, "Нельзя одновременно отправлять и файл, и ссылку"),
-    ASSIGNMENT_NOT_FOUND(HttpStatus.NOT_FOUND, "Задание не найдено"),
     ASSIGNMENT_NOT_IN_SUBMISSION_STAGE(HttpStatus.BAD_REQUEST, "Нельзя сдавать работу – этап загрузки завершён или ещё не начат"),
     SUBMISSION_DEADLINE_PASSED(HttpStatus.BAD_REQUEST, "Крайний срок загрузки уже прошёл"),
     STUDENT_NOT_ENROLLED(HttpStatus.FORBIDDEN, "Студент не записан на этот курс"),
